@@ -16,6 +16,7 @@ const sub = require("./lib/subscription");
 const { seedDataDir } = require("./lib/seed");
 const { buildAdmin } = require("./admin/routes");
 const builtinLists = require("./lib/builtinlists");
+const addresses = require("./lib/addresses");
 
 /** Base URL clients should use for links back to this server. */
 function baseUrlFor(req, p) {
@@ -38,8 +39,11 @@ function createApp({ env = process.env, fetcher, remoteFetch } = {}) {
   app.disable("x-powered-by");
   app.set("trust proxy", env.TRUST_PROXY === "1" ? 1 : false);
 
+  const tracker = addresses.createTracker(paths);
+  app.use(tracker.middleware);
+
   const hooks = { onSetupDone: null };
-  app.use("/admin", buildAdmin({ paths, env, fetcher, remoteFetch, baseUrlFor, onSetupDone: () => hooks.onSetupDone && hooks.onSetupDone() }));
+  app.use("/admin", buildAdmin({ paths, env, fetcher, remoteFetch, baseUrlFor, addresses: tracker, onSetupDone: () => hooks.onSetupDone && hooks.onSetupDone() }));
 
   app.get("/", (req, res) => res.redirect("/admin/"));
   app.get("/healthz", (req, res) => res.type("text/plain").send("ok"));

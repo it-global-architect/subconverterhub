@@ -31,7 +31,8 @@ const CATEGORIES = {
   config: { re: /^(providers\.yaml|emoji\.txt|template\.toml|settings\.json|rulelists\.json)$/ },
   rename: { re: /^rename\/[^/]+$/ },
   rules: { re: /^rules\/[^/]+\.list$/ },
-  cache: { re: /^cache\/(?:[^/]+\.json|rulesets\/[^/]+)$/, optional: true },
+  // cache/addresses.json is left out: the addresses belong to this server, not to the config
+  cache: { re: /^cache\/(?:(?!addresses\.json$)[^/]+\.json|rulesets\/[^/]+)$/, optional: true },
   backups: { re: /^backups\/(?!snapshots\/)(?:[^/]+\/)?[^/]+$/, optional: true }
 };
 const categoryOf = rel => Object.keys(CATEGORIES).find(k => CATEGORIES[k].re.test(rel));

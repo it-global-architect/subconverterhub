@@ -107,7 +107,7 @@ function maskProvidersText(text) {
   return String(text).replace(/(url:\s*["']?)([^"'\s]+)/g, (_, a, u) => a + store.maskUrl(u));
 }
 
-function buildAdmin({ paths, env, fetcher, remoteFetch, baseUrlFor, onSetupDone }) {
+function buildAdmin({ paths, env, fetcher, remoteFetch, baseUrlFor, addresses, onSetupDone }) {
   const p = paths;
   const r = express.Router();
   const auth = basicAuth({ paths: p, env });
@@ -459,7 +459,8 @@ function buildAdmin({ paths, env, fetcher, remoteFetch, baseUrlFor, onSetupDone 
   r.get("/api/subscription", (req, res) => {
     const cfg = store.loadProviders(p);
     const s = settings.load(p);
-    res.json({ ...sub.providerNames(cfg), tokenRequired: !!s.subToken, token: s.subToken || "" });
+    res.json({ ...sub.providerNames(cfg), tokenRequired: !!s.subToken, token: s.subToken || "",
+      addresses: addresses ? addresses.list() : [] });
   });
 
   r.post("/api/subscription/test", wrap(async (req, res) => {

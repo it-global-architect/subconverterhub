@@ -202,6 +202,11 @@ label.check, label.inline { display: inline-flex; align-items: center; gap: 8px;
 .url-strip { position: relative; z-index: 1; display: flex; gap: 10px; align-items: stretch; flex-wrap: wrap; }
 .url-strip code { flex: 1 1 100%; min-width: 0; display: flex; align-items: center; padding: 14px 18px; font-size: 17px; color: var(--ink); border-radius: var(--r-l); background: var(--sunk); border: 1px solid var(--line-2); word-break: break-all; user-select: all; }
 @media (min-width: 861px) { .url-strip code { flex-basis: 0; } }
+.alt-urls { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+.alt-urls .alt-head { display: flex; gap: 8px; align-items: baseline; font-size: 12.5px; font-weight: 600; color: var(--ink-2); text-transform: none; }
+.alt-urls .alt-url { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.alt-urls .alt-url code { flex: 1 1 240px; min-width: 0; padding: 8px 12px; font-size: 14px; border-radius: var(--r-m); background: var(--sunk); border: 1px solid var(--line-2); word-break: break-all; user-select: all; }
+.alt-urls p { margin: 2px 0 0; font-size: 12.5px; }
 .flow { position: relative; z-index: 1; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .flow .node { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--surface-2); font-size: 13px; font-weight: 550; }
 .flow .node .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }

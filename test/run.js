@@ -246,6 +246,7 @@ require("./autogroups")({ test });
 require("./accountinfo")({ test, tmp });
 require("./builtinlists")({ test, tmp });
 require("./http")({ test, tmp, fakeNode, b64, RULES_TEXT });
+require("./addresses")({ test, tmp });
 require("./datapack")({ test, tmp, fakeNode, b64 });
 require("./i18n")({ test, tmp });
 require("./product")({ test, tmp, fakeNode, b64 });

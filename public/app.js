@@ -223,14 +223,43 @@ $("#menu-btn").onclick = () => $("#side").classList.toggle("open");
 /* =========================================================
  * SUBSCRIPTION
  * ======================================================= */
-function subUrl(token) {
-  return `${location.origin}/sub` + (token ? `?token=${token}` : "");
+function subUrl(token, origin = location.origin) {
+  return `${origin}/sub` + (token ? `?token=${token}` : "");
+}
+
+async function copyText(text, node) {
+  try { await navigator.clipboard.writeText(text); }
+  catch {
+    const r = document.createRange(); r.selectNodeContents(node);
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand("copy");
+  }
+  toast(t("Subscription URL copied"));
+}
+
+/** Other addresses the server was reached on (LAN ip:port, reverse-proxy domain...). */
+function drawAltUrls(list, token) {
+  const here = location.origin.toLowerCase();
+  const route = a => el("span", { class: `badge ${a.via === "proxy" ? "accent" : "ok"}`, text: a.via === "proxy" ? t("Reverse proxy") : t("Direct") });
+  const mine = list.find(a => a.origin === here);
+  const others = list.filter(a => a.origin !== here);
+  const box = $("#sub-alt");
+  box.hidden = !others.length;
+  if (!others.length) return box.replaceChildren();
+  box.replaceChildren(
+    el("div", { class: "alt-head" }, el("span", { text: t("Also reachable at") }), mine ? el("span", { class: "muted", text: t("(this page: {route})", { route: mine.via === "proxy" ? t("Reverse proxy") : t("Direct") }) }) : null),
+    ...others.map(a => {
+      const code = el("code", { text: subUrl(token, a.origin) });
+      return el("div", { class: "alt-url" }, route(a), code,
+        el("button", { class: "btn ghost small", type: "button", text: t("Copy"), onclick: () => copyText(code.textContent, code) }));
+    }),
+    el("p", { class: "muted", text: t("Rule lists in the config are downloaded from the same address the router used for /sub.") }));
 }
 
 loaders.subscription = async () => {
   try {
     const [s, p] = await Promise.all([api("GET", "subscription"), api("GET", "providers")]);
     $("#sub-url").textContent = subUrl(s.token);
+    drawAltUrls(s.addresses || [], s.token);
     freshRestoreCard().then(c => $("#sub-fresh").replaceChildren(c || ""));
     drawFlow(p.providers, null);
     $("#sub-access").replaceChildren(
@@ -260,15 +289,7 @@ function drawFlow(providers, test) {
     el("span", { class: "node end" }, "/sub", test && !test.error ? el("span", { text: (" " + t("{proxies} proxies", { proxies: test.proxies })) }) : null));
 }
 
-$("#sub-copy").onclick = async () => {
-  const text = $("#sub-url").textContent;
-  try { await navigator.clipboard.writeText(text); }
-  catch {
-    const r = document.createRange(); r.selectNodeContents($("#sub-url"));
-    const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand("copy");
-  }
-  toast(t("Subscription URL copied"));
-};
+$("#sub-copy").onclick = () => copyText($("#sub-url").textContent, $("#sub-url"));
 
 $("#sub-test").onclick = async () => {
   const btn = $("#sub-test");
