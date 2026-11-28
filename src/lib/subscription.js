@@ -90,7 +90,7 @@ async function buildSubscription(p, opts = {}) {
     providers: results.map(r => ({ name: r.name, nodes: r.nodes, testUrl: cfg.providers[r.name].testUrl, testInterval: cfg.providers[r.name].testInterval })),
     template,
     emojiRules: readEmojiRules(p),
-    readList: name => store.readIfExists(path.join(p.rulesDir, name)),
+    readList: name => require("./builtinlists").servedContent(p, name, store.readIfExists(path.join(p.rulesDir, name)), !!require("./settings").load(p).keepIpAsn),
     readRemote: url => remote.read(p, url),
     ruleBaseUrl: opts.ruleBaseUrl,
     options: opts.options

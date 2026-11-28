@@ -82,6 +82,28 @@ module.exports = ({ test, tmp, fakeNode, b64 }) => {
     assert.ok(fs.readFileSync(p.templateFile, "utf8").includes("custom_proxy_group=My Group`select`[]🚀 Main Group`[]DIRECT"));
   });
 
+  test("lists: IP-ASN rules of built-in lists are left out unless keepIpAsn is on", quiet(async () => {
+    const { createApp } = require("../src/server");
+    const data = tmp();
+    const { app } = createApp({ env: { DATA_DIR: data, ADMIN_PASS: "p" }, fetcher: async () => ({ status: 200, data: "" }) });
+    const body = "DOMAIN-SUFFIX,openai.com\nIP-ASN,20473,no-resolve\nIP-CIDR,192.0.2.0/24,no-resolve\n";
+    fs.writeFileSync(path.join(data, "rules", "OpenAI.list"), body);
+    fs.writeFileSync(path.join(data, "rules", "mine.list"), body);
+    const srv = app.listen(0);
+    const port = srv.address().port;
+    try {
+      const get = async n => (await request(port, "GET", "/rules/" + n)).text;
+      assert.ok(!(await get("OpenAI.list")).includes("IP-ASN"), "built-in list: stripped by default");
+      assert.ok((await get("OpenAI.list")).includes("DOMAIN-SUFFIX,openai.com"));
+      assert.ok((await get("mine.list")).includes("IP-ASN,20473"), "custom lists are served as written");
+      const r = await request(port, "PUT", "/admin/api/settings", { auth: "admin:p", body: { keepIpAsn: true } });
+      assert.strictEqual(r.json.keepIpAsn, true);
+      assert.ok((await get("OpenAI.list")).includes("IP-ASN,20473"), "kept when the setting is on");
+      await request(port, "PUT", "/admin/api/settings", { auth: "admin:p", body: { keepIpAsn: false } });
+      assert.ok(!("keepIpAsn" in JSON.parse(fs.readFileSync(path.join(data, "settings.json"), "utf8"))));
+    } finally { srv.close(); }
+  }));
+
   test("final: []FINAL stays the last rule and stays on", () => {
     const doc = tpl.parseTemplate(["surge_ruleset=A,rules/a.list", ";surge_ruleset=O,[]FINAL", "surge_ruleset=A,rules/b.list", "surge_ruleset=O,[]MATCH", "x=1"].join("\n"));
     assert.strictEqual(SH.pinFinal(doc), true);

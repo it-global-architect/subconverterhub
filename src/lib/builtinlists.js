@@ -172,4 +172,13 @@ function startScheduler(p, getHours) {
   return { timer, now: tick };
 }
 
-module.exports = { loadMeta, saveMeta, mirrorsFor, download, ruleSet, diff, header, create, attach, update, detach, updateDue, startScheduler };
+/**
+ * Content of a list as served to the router. Built-in lists lose their IP-ASN rules unless
+ * settings.keepIpAsn is on: they need the GeoASN database, which many routers do not have.
+ */
+function servedContent(p, name, content, keepIpAsn) {
+  if (content == null || keepIpAsn || !loadMeta(p)[name]) return content;
+  return content.split(/\r?\n/).filter(l => !/^\s*IP-ASN\s*,/i.test(l)).join("\n");
+}
+
+module.exports = { servedContent, loadMeta, saveMeta, mirrorsFor, download, ruleSet, diff, header, create, attach, update, detach, updateDue, startScheduler };

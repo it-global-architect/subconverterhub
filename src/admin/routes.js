@@ -213,7 +213,7 @@ function buildAdmin({ paths, env, fetcher, remoteFetch, baseUrlFor, onSetupDone 
   r.get("/api/settings", (req, res) => {
     const s = settings.load(p);
     res.json({ subToken: s.subToken || "", publicBaseUrl: s.publicBaseUrl || "", detectedBaseUrl: `${req.protocol}://${req.get("host")}`, ruleUpdateHours: s.ruleUpdateHours || 24,
-      language: s.language || "auto", configLanguage: s.configLanguage || "en", groupNames: factory.GROUP_NAMES });
+      language: s.language || "auto", configLanguage: s.configLanguage || "en", groupNames: factory.GROUP_NAMES, keepIpAsn: !!s.keepIpAsn });
   });
 
   r.put("/api/settings", (req, res) => {
@@ -238,6 +238,7 @@ function buildAdmin({ paths, env, fetcher, remoteFetch, baseUrlFor, onSetupDone 
       if (!["auto", "en", "zh-CN"].includes(l)) throw httpError(400, "Unknown language");
       patch.language = l === "auto" ? null : l;
     }
+    if ("keepIpAsn" in req.body) patch.keepIpAsn = req.body.keepIpAsn === true ? true : null;
     let renamed = [];
     if ("configLanguage" in req.body) {
       const cl = String(req.body.configLanguage);
@@ -247,7 +248,7 @@ function buildAdmin({ paths, env, fetcher, remoteFetch, baseUrlFor, onSetupDone 
     }
     const s = settings.update(p, patch);
     res.json({ subToken: s.subToken || "", publicBaseUrl: s.publicBaseUrl || "", ruleUpdateHours: s.ruleUpdateHours || 24, language: s.language || "auto",
-      configLanguage: s.configLanguage || "en", renamed });
+      configLanguage: s.configLanguage || "en", keepIpAsn: !!s.keepIpAsn, renamed });
   });
 
   r.post("/api/password", (req, res) => {

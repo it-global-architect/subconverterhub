@@ -98,7 +98,7 @@ module.exports = ({ test, tmp }) => {
     const a = tmp(), b = tmp();
     const pa = store.resolvePaths({ DATA_DIR: a }), pb = store.resolvePaths({ DATA_DIR: b });
     seed(pa); seed(pb);
-    const sample = { adminPasswordHash: settings.hashPassword("x"), subToken: "tok-123456", publicBaseUrl: "http://h:1", ruleUpdateHours: 12, language: "zh-CN", configLanguage: "zh-CN", setupDone: true };
+    const sample = { adminPasswordHash: settings.hashPassword("x"), subToken: "tok-123456", publicBaseUrl: "http://h:1", ruleUpdateHours: 12, language: "zh-CN", configLanguage: "zh-CN", setupDone: true, keepIpAsn: true };
     for (const k of settings.KNOWN_KEYS) assert.ok(k in sample, `add a sample value for "${k}" in this test`);
     settings.save(pa, sample);
     dp.restore(pb, dp.openBackup(dp.exportData(pa).buffer), { snapshot: false });

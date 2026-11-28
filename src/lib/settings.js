@@ -8,6 +8,7 @@
  *   language           admin language: "en" or "zh-CN"; absent = follow the browser
  *   configLanguage     language of the built-in group names in the config: "en" or "zh-CN"
  *   setupDone          true once the first-run setup is finished
+ *   keepIpAsn          true: serve IP-ASN rules of built-in lists (needs the GeoASN database)
  *
  * Every key here must survive backup & restore (test/i18n.js checks KNOWN_KEYS against the code).
  */
@@ -15,7 +16,7 @@ const fs = require("fs");
 const crypto = require("crypto");
 const { atomicWrite } = require("./backup");
 
-const KNOWN_KEYS = ["adminPasswordHash", "subToken", "publicBaseUrl", "ruleUpdateHours", "language", "configLanguage", "setupDone"];
+const KNOWN_KEYS = ["adminPasswordHash", "subToken", "publicBaseUrl", "ruleUpdateHours", "language", "configLanguage", "setupDone", "keepIpAsn"];
 
 const SCRYPT = { N: 16384, r: 8, p: 1, keylen: 32 };
 

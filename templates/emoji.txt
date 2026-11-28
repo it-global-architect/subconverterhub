@@ -11,7 +11,8 @@
 # --- Greater China ---
 (?i:香港|\bHK[G]?\b|\bHK\d+|Hong ?Kong|\bHKBN\b|\bHKT\b|九龙|新界|沙田|荃湾),🇭🇰
 (?i:澳门|澳門|Macao|Macau),🇲🇴
-(?i:台湾|台灣|\bTW[N]?\b|\bTW\d+|Taiwan|台北|台中|高雄|新北|彰化|\bHinet\b),🇹🇼
+# Taiwan nodes get 🇨🇳 by default; to use 🇹🇼 instead, change the emoji at the end of the next line.
+(?i:台湾|台灣|\bTW[N]?\b|\bTW\d+|Taiwan|台北|台中|高雄|新北|彰化|\bHinet\b),🇨🇳
 (?i:中国|大陆|内地|回国|\bCN\b|China|上海|北京|广州|深圳|杭州|成都|武汉|南京|江苏|浙江|广东|苏州|厦门|天津),🇨🇳
 
 # --- East and Southeast Asia ---

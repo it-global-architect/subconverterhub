@@ -1152,6 +1152,7 @@ loaders.settings = async () => {
     $("#upd-hours").value = s.ruleUpdateHours;
     $("#lang-pick").value = s.language;
     $("#cfg-lang-pick").value = s.configLanguage;
+    $("#keep-asn").checked = !!s.keepIpAsn;
     $("#cfg-lang-pick").dataset.current = s.configLanguage;
     window.GROUP_NAMES = s.groupNames;
     $("#base-url").placeholder = s.detectedBaseUrl;
@@ -1380,6 +1381,12 @@ function translateStatic(root) {
   }
   for (const a of ["title", "placeholder", "aria-label"]) root.querySelectorAll(`[${a}]`).forEach(e => { e.setAttribute(a, t(e.getAttribute(a))); });
 }
+$("#keep-asn").onchange = async e => {
+  try {
+    const r = await api("PUT", "settings", { keepIpAsn: e.target.checked });
+    toast(r.keepIpAsn ? t("IP-ASN rules are served again") : t("IP-ASN rules are left out of built-in lists"));
+  } catch (err) { e.target.checked = !e.target.checked; fail(err); }
+};
 $("#cfg-lang-pick").onchange = async e => {
   const sel = e.target, from = sel.dataset.current, to = sel.value;
   const pairs = Object.values(window.GROUP_NAMES || {}).map(v => `${v[from]}  →  ${v[to]}`);

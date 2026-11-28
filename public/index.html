@@ -231,6 +231,7 @@
             <div id="token-box"></div>
             <h2 class="sep">Built-in rule lists</h2>
             <p class="muted">How often lists that come from a public source are checked for updates. A failed download keeps the last good copy.</p>
+            <label class="checkline"><input type="checkbox" id="keep-asn"> <span>Keep IP-ASN rules (needs GeoASN database) <span class="hint">Off: IP-ASN rules of built-in lists are left out, because the router needs the GeoASN database for them.</span></span></label>
             <form id="upd-form" class="row">
               <label class="inline">Every <input id="upd-hours" type="number" min="1" max="720" style="width:90px" aria-label="Hours between updates"> hours</label>
               <button class="btn ghost" type="submit">Save</button>

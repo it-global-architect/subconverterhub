@@ -99,7 +99,7 @@ function createApp({ env = process.env, fetcher, remoteFetch } = {}) {
   app.get("/rules/:file", (req, res) => {
     let full;
     try { full = store.safeJoin(paths.rulesDir, req.params.file, [".list"]); } catch { return res.status(404).type("text/plain").send("Not found"); }
-    const content = store.readIfExists(full);
+    const content = builtinLists.servedContent(paths, req.params.file, store.readIfExists(full), !!settings.load(paths).keepIpAsn);
     if (content == null) return res.status(404).type("text/plain").send("Not found");
     res.type("text/plain").send(sub.providerBody(content, req.query.type));
   });
