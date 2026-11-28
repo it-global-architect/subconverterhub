@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>SubconverterHub</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b7a70'/%3E%3Cpath d='M7 11h7l4 5-4 5H7M18 16h7' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="side" id="side">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M7 11h7l4 5-4 5H7M18 16h7"/></svg>
+      <span>SubconverterHub</span>
+    </div>
+    <nav id="nav" aria-label="Main">
+      <a href="#/subscription" data-page="subscription"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1 1"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1-1"/></svg><span>Subscription</span></a>
+      <div class="nav-group">Sources</div>
+      <a href="#/providers" data-page="providers"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg><span>Providers</span></a>
+      <a href="#/names" data-page="names"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><path d="M7.5 7.5h.01"/></svg><span>Node names</span></a>
+      <div class="nav-group">Template</div>
+      <a href="#/servers" data-page="servers"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg><span>Server groups</span></a>
+      <a href="#/rules" data-page="rules"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h7"/></svg><span>Rule groups</span></a>
+      <a href="#/rulesets" data-page="rulesets"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M3.5 16.5 7 20l3.5-3.5"/><path d="M13 6h7M13 12h7M13 18h4"/></svg><span>Rulesets</span></a>
+      <a href="#/lists" data-page="lists"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>Rule lists</span></a>
+      <a href="#/raw" data-page="raw"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg><span>Template file</span></a>
+      <div class="nav-group">System</div>
+      <a href="#/settings" data-page="settings"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Settings</span></a>
+      <a href="#/backup" data-page="backup"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8"/><path d="M1 3h22v5H1zM10 12h4"/></svg><span>Backup &amp; restore</span></a>
+    </nav>
+    <div class="side-foot" id="side-foot"></div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div class="title-wrap">
+        <h1 id="page-title">Subscription</h1>
+        <p id="page-sub" class="page-sub"></p>
+      </div>
+      <div class="top-actions" id="tpl-bar" hidden>
+        <span id="tpl-dirty" class="dirty" hidden>Unsaved changes</span>
+        <button class="btn ghost" id="tpl-valid-btn" type="button"></button>
+        <button class="btn ghost" id="tpl-history" type="button">History</button>
+        <button class="btn primary" id="tpl-save" type="button">Save template</button>
+      </div>
+    </header>
+
+    <div id="tpl-valid-panel" class="valid-panel" hidden><div id="tpl-valid" class="messages"></div></div>
+
+    <main>
+      <!-- SUBSCRIPTION -->
+      <section class="page" id="page-subscription">
+        <div id="sub-fresh"></div>
+        <div class="hero">
+          <div class="hero-label">Subscription URL for OpenClash</div>
+          <div class="url-strip">
+            <code id="sub-url"></code>
+            <button class="btn primary" id="sub-copy" type="button">Copy</button>
+            <button class="btn ghost" id="sub-test" type="button">Test</button>
+          </div>
+          <div class="flow" id="sub-flow"></div>
+          <div id="sub-test-out" class="test-out" hidden></div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h2>Use it in OpenClash</h2>
+            <ol class="steps">
+              <li data-i18n-html>Open <b>Config Subscribe</b> and add a subscription.</li>
+              <li data-i18n-html>Paste the URL above as the <b>Subscribe Address</b>.</li>
+              <li data-i18n-html>Turn <b>Subscribe Convert Online</b> off: SubconverterHub already returns a finished Mihomo config.</li>
+            </ol>
+            <p class="muted">Rule lists are rule-providers that the router downloads from this server, so it never needs GitHub. Provider changes, template edits and list edits show up on the next update, no restart needed.</p>
+          </div>
+          <div class="card">
+            <h2>Access</h2>
+            <div id="sub-access"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROVIDERS -->
+      <section class="page" id="page-providers" hidden>
+        <div class="section-head">
+          <div><h2>Your providers</h2><p>Each active provider is in /sub and gets its own url-test group.</p></div>
+          <span class="spacer"></span>
+          <button class="btn ghost" id="prov-history" type="button">providers.yaml history</button>
+          <button class="btn primary" id="prov-add" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add provider</button>
+        </div>
+        <div id="prov-fresh"></div>
+        <div class="prov-grid" id="prov-grid"></div>
+      </section>
+
+      <!-- NODE NAMES -->
+      <section class="page" id="page-names" hidden>
+        <div class="seg" id="names-seg" role="tablist">
+          <button data-seg="rename" class="on" type="button">Rename rules</button>
+          <button data-seg="emoji" type="button">Flag emoji</button>
+        </div>
+        <div id="names-rename">
+          <div class="toolbar">
+            <select id="ren-file" class="pick" aria-label="Rename file"></select>
+            <button class="btn primary" id="ren-save" type="button">Save</button>
+            <button class="btn ghost" id="ren-new" type="button">New file</button>
+            <button class="btn ghost" id="ren-howto" type="button">How to write rules</button>
+            <span class="spacer"></span>
+            <button class="btn quiet" id="ren-history" type="button">History</button>
+            <button class="btn quiet" id="ren-move" type="button">Rename file</button>
+            <button class="btn quiet danger" id="ren-delete" type="button">Delete</button>
+          </div>
+          <p class="muted" id="ren-usedby"></p>
+          <div id="ren-legacy" class="messages" hidden></div>
+          <div class="split">
+            <div>
+              <textarea id="ren-text" class="code tall" spellcheck="false" aria-label="Rename rules"></textarea>
+              <div id="ren-valid" class="messages"></div>
+            </div>
+            <div class="card flush">
+              <div class="card-head">
+                <h2>Preview</h2>
+                <select id="ren-provider" aria-label="Provider to preview"></select>
+                <span class="spacer"></span>
+                <label class="check"><input type="checkbox" id="ren-changed"> Only changed</label>
+                <label class="check"><input type="checkbox" id="ren-dropped"> Show nodes not sent</label>
+                <input id="ren-filter" type="search" placeholder="Filter" aria-label="Filter preview">
+              </div>
+              <div id="ren-left" class="ren-left" hidden></div>
+              <div id="ren-preview" class="preview"></div>
+            </div>
+          </div>
+        </div>
+        <div id="names-emoji" hidden>
+          <div class="toolbar">
+            <button class="btn primary" id="emoji-save" type="button">Save</button>
+            <button class="btn ghost" id="emoji-history" type="button">History</button>
+          </div>
+          <p data-i18n-html class="muted">One rule per line: <code>regex,emoji</code>. The first rule that matches a node name puts its emoji in front of it. Existing leading emoji are removed first.</p>
+          <textarea id="emoji-text" class="code tall" spellcheck="false" aria-label="Flag emoji rules"></textarea>
+        </div>
+      </section>
+
+      <!-- RULE LISTS -->
+      <section class="page" id="page-lists" hidden>
+        <div class="split narrow-left">
+          <div>
+            <div class="toolbar">
+              <input id="list-filter" type="search" placeholder="Filter lists" aria-label="Filter lists">
+              <select id="list-kind" aria-label="Kind of list">
+                <option value="">All lists</option>
+                <option value="builtin">Built-in</option>
+                <option value="custom">Custom</option>
+              </select>
+              <span class="spacer"></span>
+              <button class="btn primary" id="list-new" type="button">New rule list</button>
+            </div>
+            <div class="table-wrap"><table class="table hover">
+              <thead><tr><th>List</th><th class="num">Rules</th><th>Checks</th><th>Used by</th></tr></thead>
+              <tbody id="list-body"></tbody>
+            </table></div>
+            <div id="remote-box"></div>
+          </div>
+          <div id="list-editor" class="card flush" hidden></div>
+          <div id="list-empty" class="empty">
+            <h3>Pick a list to edit</h3>
+            <p>Built-in lists come from a public source and update themselves. Custom lists are yours to write.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TEMPLATE: SERVER GROUPS -->
+      <section class="page tpl-page" id="page-servers" hidden>
+        <p data-i18n-html class="lead">A <b>server group</b> collects servers by name, for example everything tagged <code>[ALPHA]</code>, or Hong Kong without <code>IEPL</code>. Rule groups then offer it as an option.</p>
+        <div class="toolbar">
+          <select id="sg-pick" class="pick" aria-label="Server group"></select>
+          <input id="sg-filter" type="search" placeholder="Filter groups" aria-label="Filter groups">
+          <button class="btn primary" id="sg-new" type="button">New server group</button>
+          <button class="btn ghost danger" id="sg-delete" type="button">Delete</button>
+        </div>
+        <div id="sg-editor"></div>
+      </section>
+
+      <!-- TEMPLATE: RULE GROUPS -->
+      <section class="page tpl-page" id="page-rules" hidden>
+        <p data-i18n-html class="lead">A <b>rule group</b> is a menu in OpenClash, such as 🎬 Streaming. Rulesets send traffic to it and you pick which option it uses. <b>The first option is the default.</b></p>
+        <div class="toolbar">
+          <select id="rg-pick" class="pick" aria-label="Rule group"></select>
+          <input id="rg-filter" type="search" placeholder="Filter groups" aria-label="Filter groups">
+          <button class="btn primary" id="rg-new" type="button">New rule group</button>
+          <button class="btn ghost danger" id="rg-delete" type="button">Delete</button>
+        </div>
+        <div id="rg-editor"></div>
+      </section>
+
+      <!-- TEMPLATE: RULESETS -->
+      <section class="page tpl-page" id="page-rulesets" hidden>
+        <p class="lead" data-i18n-html><b>Order matters: the first match wins.</b> Traffic walks down this list and stops at the first ruleset that contains the site. Your custom lists come first, so they win over the built-in lists from public sources; inline rules such as <code>[]GEOIP,CN</code> and <code>[]FINAL</code> come last. Lists with IP rules that lack <code>no-resolve</code> force a DNS lookup when they are reached.</p>
+        <div class="toolbar">
+          <label class="inline">Rule group <select id="rs-filter"></select></label>
+          <button class="btn primary" id="rs-add" type="button">Add ruleset</button>
+          <span class="muted">Drag by the handle or use the arrows.</span>
+        </div>
+        <div id="rs-order"></div>
+        <div class="table-wrap"><table class="table compact">
+          <thead><tr><th class="num">#</th><th>Move</th><th>On</th><th>Rule group</th><th>Source</th><th>Checks</th><th></th></tr></thead>
+          <tbody id="rs-body"></tbody>
+        </table></div>
+      </section>
+
+      <!-- TEMPLATE: RAW -->
+      <section class="page tpl-page" id="page-raw" hidden>
+        <p data-i18n-html class="lead">The template file itself. Use it for comments and settings the other pages do not show, such as <code>include_remarks</code> and <code>exclude_remarks</code>. Local lists are written as <code>rules/name.list</code>.</p>
+        <textarea id="tpl-raw" class="code tallest" spellcheck="false" aria-label="Template file"></textarea>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="page" id="page-settings" hidden>
+        <div class="grid-2">
+          <form class="card" id="pw-form" autocomplete="off">
+            <h2>Admin password</h2>
+            <p class="muted" id="pw-note"></p>
+            <label class="field"><span>Current password</span><input type="password" id="pw-current" autocomplete="current-password" required></label>
+            <label class="field"><span>New password</span><input type="password" id="pw-next" autocomplete="new-password" minlength="6" required></label>
+            <label class="field"><span>Repeat the new password</span><input type="password" id="pw-repeat" autocomplete="new-password" minlength="6" required></label>
+            <div class="form-actions"><button class="btn primary" type="submit">Change password</button></div>
+          </form>
+          <div class="card">
+            <h2>Subscription access</h2>
+            <p data-i18n-html class="muted">With a token, <code>/sub</code> and <code>/provider/…</code> only answer when the URL carries <code>?token=…</code>. Rule lists stay open because they hold no secrets.</p>
+            <div id="token-box"></div>
+            <h2 class="sep">Built-in rule lists</h2>
+            <p class="muted">How often lists that come from a public source are checked for updates. A failed download keeps the last good copy.</p>
+            <form id="upd-form" class="row">
+              <label class="inline">Every <input id="upd-hours" type="number" min="1" max="720" style="width:90px" aria-label="Hours between updates"> hours</label>
+              <button class="btn ghost" type="submit">Save</button>
+            </form>
+            <h2 class="sep">Public address</h2>
+            <p data-i18n-html class="muted">Rule-provider links in the config use the address the router used to fetch <code>/sub</code>. Set this only when that address is wrong, for example behind a reverse proxy.</p>
+            <form id="base-form" class="row">
+              <input id="base-url" type="url" placeholder="http://192.168.1.10:8080" aria-label="Public address">
+              <button class="btn ghost" type="submit">Save</button>
+            </form>
+          </div>
+          <div class="card">
+            <h2>Language</h2>
+            <p class="muted">Language of this admin, for every device. Node names, rename files, lists and the template are not translated.</p>
+            <select id="lang-pick" aria-label="Language">
+              <option value="auto">Follow the browser</option>
+              <option value="zh-CN" lang="zh-CN" translate="no">中文 (Chinese)</option>
+              <option value="en" lang="en" translate="no">English</option>
+            </select>
+            <h2 class="sep">Config language</h2>
+            <p class="muted">Names of the built-in groups in the config, as OpenClash shows them (🚀 Main Group or 🚀 节点选择). Groups you created keep their names.</p>
+            <select id="cfg-lang-pick" aria-label="Config language">
+              <option value="en" lang="en" translate="no">English</option>
+              <option value="zh-CN" lang="zh-CN" translate="no">中文</option>
+            </select>
+            <h2 class="sep">About</h2>
+            <dl class="facts" id="about"></dl>
+          </div>
+        </div>
+      </section>
+      <!-- BACKUP & RESTORE -->
+      <section class="page" id="page-backup" hidden>
+        <div class="grid-2">
+          <div class="card">
+            <h2>Export</h2>
+            <p class="muted">One file with the whole setup: providers, node name rules, template, rule lists (built-in lists with their current contents, so a restore works offline) and settings.</p>
+            <label class="checkline"><input type="checkbox" id="bk-cache" checked> <span>Provider caches and account info <span class="hint">Keeps working nodes for providers that are sometimes unreachable.</span></span></label>
+            <label class="checkline"><input type="checkbox" id="bk-history"> <span>Change history <span class="hint" id="bk-history-hint">The automatic backups of every saved file.</span></span></label>
+            <label class="checkline"><input type="checkbox" id="bk-encrypt"> <span>Encrypt with a passphrase <span class="hint">AES-256-GCM. Without the passphrase the file cannot be restored.</span></span></label>
+            <div id="bk-pass" hidden>
+              <label class="field"><span>Passphrase</span><input type="password" id="bk-pass1" autocomplete="new-password" minlength="8"></label>
+              <label class="field"><span>Repeat the passphrase</span><input type="password" id="bk-pass2" autocomplete="new-password" minlength="8"></label>
+            </div>
+            <div class="messages"><div class="warn" data-i18n-html>The file holds your provider subscription URLs with their tokens, the <code>/sub</code> token and the admin password hash. Keep it private, and encrypt it before it leaves this machine.</div></div>
+            <div class="form-actions"><button class="btn primary" id="bk-export" type="button">Download backup</button></div>
+          </div>
+          <div class="card" id="bk-restore-card">
+            <h2>Restore</h2>
+            <p class="muted">Replaces the current setup with a backup file. You see what changes before anything is replaced, and the current data is saved as a snapshot first.</p>
+            <div class="field"><span>Backup file</span>
+              <div class="filepick"><label class="btn ghost" for="bk-file">Choose a file…</label><input type="file" id="bk-file" accept=".gz,.enc,.tgz,application/gzip,application/octet-stream"><span class="fname" id="bk-fname">No file chosen</span></div></div>
+            <label class="field" id="bk-rpass-wrap" hidden><span>Passphrase of this backup</span><input type="password" id="bk-rpass" autocomplete="off"></label>
+            <div class="form-actions"><button class="btn primary" id="bk-check" type="button" disabled>Check and restore…</button></div>
+            <h2 class="sep">Snapshots</h2>
+            <p class="muted">Taken automatically before each restore. Restore one to undo a restore.</p>
+            <div id="bk-snaps"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <form method="dialog" id="dlg-form">
+    <h2 id="dlg-title"></h2>
+    <div id="dlg-body"></div>
+    <menu><button value="cancel" class="btn ghost" id="dlg-cancel" formnovalidate>Cancel</button><button id="dlg-ok" value="ok" class="btn primary">OK</button></menu>
+  </form>
+</dialog>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<script src="i18n.js"></script>
+<script src="shared.js"></script>
+<script src="app.js"></script>
+<script src="template.js"></script>
+</body>
+</html>

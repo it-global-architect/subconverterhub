@@ -1,0 +1,4 @@
+# Synthetic test list
+DOMAIN-SUFFIX,games.example.com
+DOMAIN,www.games.example.net
+DOMAIN-KEYWORD,gameskw

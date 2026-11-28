@@ -1,0 +1,4 @@
+# Synthetic test list
+DOMAIN-SUFFIX,googlecn.example.com
+DOMAIN,www.googlecn.example.net
+DOMAIN-KEYWORD,googlecnkw

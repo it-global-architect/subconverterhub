@@ -1,0 +1,12 @@
+# Subscription providers. Edit them in the admin (Providers page) or here.
+# This file holds subscription tokens: keep it private.
+#
+# providers:
+#   EXAMPLE:                                   # name, also the debug route /provider/EXAMPLE
+#     url: "https://provider.example/api/v1/client/subscribe?token=YOUR_TOKEN"
+#     prefix: "EX"                             # every node name gets " [EX]"; templates filter on it
+#     userAgent: "v2rayNG/1.8.5"               # optional, default ClashMeta/1.18.0
+#     renameFile: "rename/english.txt"   # optional, relative to the data directory
+#     enabled: true                            # false keeps it out of /sub
+
+providers: {}

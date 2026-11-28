@@ -1,0 +1,4 @@
+# Synthetic test list
+DOMAIN-SUFFIX,chinadomain.example.com
+DOMAIN,www.chinadomain.example.net
+DOMAIN-KEYWORD,chinadomainkw

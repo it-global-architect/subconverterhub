@@ -1,0 +1,4 @@
+# Synthetic test list
+DOMAIN-SUFFIX,epicgames.example.com
+DOMAIN,www.epicgames.example.net
+DOMAIN-KEYWORD,epicgameskw

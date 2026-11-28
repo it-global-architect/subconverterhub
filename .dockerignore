@@ -1,0 +1,11 @@
+node_modules
+data
+.env
+.git
+.github
+test
+docs
+**/cache
+**/backups
+**/settings.json
+*.bak-*

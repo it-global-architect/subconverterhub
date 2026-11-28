@@ -1,0 +1,4 @@
+# Synthetic test list
+DOMAIN-SUFFIX,share.example.com
+DOMAIN,www.share.example.net
+DOMAIN-KEYWORD,sharekw

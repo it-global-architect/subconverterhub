@@ -1,0 +1,4 @@
+# Synthetic test list
+DOMAIN-SUFFIX,netflix.example.com
+DOMAIN,www.netflix.example.net
+DOMAIN-KEYWORD,netflixkw

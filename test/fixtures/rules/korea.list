@@ -1,0 +1,4 @@
+# Synthetic test list
+DOMAIN-SUFFIX,korea.example.com
+DOMAIN,www.korea.example.net
+DOMAIN-KEYWORD,koreakw

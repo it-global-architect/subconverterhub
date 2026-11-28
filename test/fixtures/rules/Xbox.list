@@ -1,0 +1,4 @@
+# Synthetic test list
+DOMAIN-SUFFIX,xbox.example.com
+DOMAIN,www.xbox.example.net
+DOMAIN-KEYWORD,xboxkw

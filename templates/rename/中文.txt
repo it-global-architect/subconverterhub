@@ -1,0 +1,130 @@
+# 中文节点名称（把英文名称翻译成中文）。
+#
+# [translate]  别名 | 别名 => 名称    一次性替换，最长的别名优先，与行的顺序无关
+# [replace]    "原文" => "新文字"        按文件顺序执行；也支持 /正则/i => "$1"
+# [remove]     要删除的词或标签
+# 中文别名在名称中任意位置都能匹配；英文别名只匹配完整的单词，不区分大小写。
+# 默认不分配给任何订阅；需要时在“订阅源”页面里选择这个文件。
+
+[translate]
+# --- 亚洲 ---
+Singapore | SG => 新加坡
+Japan | JP => 日本
+Hong Kong | HK => 香港
+Taiwan | TW | 台灣 => 台湾
+Korea | South Korea | KR => 韩国
+Malaysia => 马来西亚
+Macau | Macao => 澳门
+Indonesia => 印度尼西亚
+India => 印度
+Thailand => 泰国
+Vietnam => 越南
+Philippines => 菲律宾
+Cambodia => 柬埔寨
+Nepal => 尼泊尔
+Bangladesh => 孟加拉国
+Pakistan => 巴基斯坦
+Kazakhstan => 哈萨克斯坦
+Mongolia => 蒙古
+China Mainland => 中国大陆
+
+# --- 中东 ---
+UAE | United Arab Emirates => 阿联酋
+Dubai => 迪拜
+Saudi Arabia => 沙特阿拉伯
+Israel => 以色列
+Iraq => 伊拉克
+Bahrain => 巴林
+Oman => 阿曼
+Qatar => 卡塔尔
+Turkey => 土耳其
+
+# --- 美洲 ---
+USA | United States | US | America => 美国
+Canada => 加拿大
+Mexico => 墨西哥
+Brazil | Brasil => 巴西
+Argentina => 阿根廷
+Chile => 智利
+Peru => 秘鲁
+Colombia => 哥伦比亚
+Ecuador => 厄瓜多尔
+
+# --- 城市 ---
+Los Angeles => 洛杉矶
+San Jose => 圣何塞
+Seattle => 西雅图
+New York => 纽约
+Chicago => 芝加哥
+Dallas => 达拉斯
+Atlanta => 亚特兰大
+Miami => 迈阿密
+Silicon Valley => 硅谷
+Tokyo => 东京
+Osaka => 大阪
+Seoul => 首尔
+Sydney => 悉尼
+London => 伦敦
+Frankfurt => 法兰克福
+Moscow => 莫斯科
+St. Petersburg => 圣彼得堡
+
+# --- 欧洲 ---
+UK | United Kingdom | Britain => 英国
+Germany => 德国
+France => 法国
+Netherlands => 荷兰
+Spain => 西班牙
+Italy => 意大利
+Portugal => 葡萄牙
+Switzerland => 瑞士
+Sweden => 瑞典
+Norway => 挪威
+Finland => 芬兰
+Denmark => 丹麦
+Iceland => 冰岛
+Ireland => 爱尔兰
+Belgium => 比利时
+Austria => 奥地利
+Poland => 波兰
+Czech Republic | Czechia => 捷克
+Hungary => 匈牙利
+Romania => 罗马尼亚
+Bulgaria => 保加利亚
+Serbia => 塞尔维亚
+Greece => 希腊
+Estonia => 爱沙尼亚
+Latvia => 拉脱维亚
+Lithuania => 立陶宛
+Ukraine => 乌克兰
+Russia => 俄罗斯
+
+# --- 非洲和大洋洲 ---
+South Africa => 南非
+Egypt => 埃及
+Nigeria => 尼日利亚
+Australia => 澳大利亚
+New Zealand => 新西兰
+
+# --- 套餐和线路用语 ---
+Trial => 试用
+Premium => 高级
+Optimized => 优化
+Telecom => 电信
+Unicom => 联通
+Mobile => 移动
+Direct => 直连
+
+[remove]
+# 对菜单没有意义的营销用语
+极速 | 推荐 | 家宽 | 中转 | 原生 | 低延迟 | 游戏
+直连 | 专线 | 公网 | 入口 | 落地 | 倍率 | 专用 | 节点 | 线路 | 通道 | 数据中心
+精品 | 优选 | 高速 | 稳定
+"[CN]" | "(Recommended)"
+IEPL | IPLC | BGP
+
+[options]
+# 这些字符会变成空格
+separators = "_|"
+# 删除只是重复 [标签] 的词，例如 "[日本] 日本 01" -> "[日本] 01"
+dedupe = tags

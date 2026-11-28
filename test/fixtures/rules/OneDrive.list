@@ -1,0 +1,4 @@
+# Synthetic test list
+DOMAIN-SUFFIX,onedrive.example.com
+DOMAIN,www.onedrive.example.net
+DOMAIN-KEYWORD,onedrivekw

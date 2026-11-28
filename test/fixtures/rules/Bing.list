@@ -1,0 +1,4 @@
+# Synthetic test list
+DOMAIN-SUFFIX,bing.example.com
+DOMAIN,www.bing.example.net
+DOMAIN-KEYWORD,bingkw

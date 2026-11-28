@@ -1,0 +1,136 @@
+[custom]
+udp_flag=true
+sort_flag=true
+
+;Overwrite the existing rules in rule_base
+overwrite_original_rules=true
+
+
+
+;OTHER
+surge_ruleset=🌐 Work,rules/work.list
+surge_ruleset=🧾 Finance Group,rules/finance.list
+surge_ruleset=🤖 AI GROUP,rules/ai.list
+
+;GAMES
+surge_ruleset=🕹️ Games,rules/games.list
+;surge_ruleset=🇸 Sony Group,rules/sony.list
+surge_ruleset=🇳 Nintendo Group,rules/nintendo.list
+;surge_ruleset=🇸 Steam Group,rules/steam.list
+;surge_ruleset=🇪 Epic Games Group,rules/epic_games.list
+
+;Set rule flag
+surge_ruleset=📦 Share Group,rules/share.list
+surge_ruleset=📬 Origin Group,rules/origin.list
+surge_ruleset=🇰🇷 Korea Group,rules/korea.list
+
+
+;GOOGLE
+surge_ruleset=🇬 GOOGLE GROUP,rules/google_media.list
+surge_ruleset=🇬 GOOGLE GROUP,rules/GoogleCN.list
+
+;STREAMING
+surge_ruleset=🍿 Video Group,rules/HBO.list
+surge_ruleset=🍿 Video Group,rules/amazon-primevideo.list
+surge_ruleset=🍿 Video Group,rules/Netflix.list
+surge_ruleset=🍿 Video Group,rules/DisneyPlus.list
+
+;USA WEBSITES
+surge_ruleset=🇺🇸 US Media Group,rules/us-media.list
+surge_ruleset=🇺🇸 US Media Group,rules/Hulu.list
+
+;MICROSOFT
+surge_ruleset=🚽 Microsoft Group,rules/microsoft.list
+surge_ruleset=🚽 Microsoft Group,rules/OneDrive.list
+surge_ruleset=🚽 Microsoft Group,rules/Bing.list
+surge_ruleset=🚽 Microsoft Group,rules/Xbox.list
+
+;AD BLOCK
+surge_ruleset=🆎 AdBlock Group,rules/BanAD.list
+
+;TIKTOK
+surge_ruleset=🎤 TikTok Group,rules/TikTok.list
+;APPLE
+surge_ruleset=🍎 Apple Group,rules/Apple.list
+
+;FORCE TO MAIN GROUP
+surge_ruleset=🚀 Main Group,rules/Telegram.list
+surge_ruleset=🚀 Main Group,rules/Discord.list
+surge_ruleset=🚀 Main Group,rules/AppleTV.list
+surge_ruleset=🚀 Main Group,rules/main.list
+
+;DIRECT CONNECTION
+surge_ruleset=🇨🇳 China Group,rules/LocalAreaNetwork.list
+surge_ruleset=🇨🇳 China Group,rules/BilibiliHMT.list
+surge_ruleset=🇨🇳 China Group,rules/ChinaMedia.list
+surge_ruleset=🇨🇳 China Group,rules/ChinaIp.list
+surge_ruleset=🇨🇳 China Group,rules/ChinaCompanyIp.list
+surge_ruleset=🇨🇳 China Group,rules/china-domain.list
+;Korea IP rules live here near the end (not in korea.list) so they do not force a DNS lookup for every connection early in the list
+surge_ruleset=🇰🇷 Korea Group,rules/korea-ip.list
+surge_ruleset=🇨🇳 China Group,[]GEOIP,CN
+
+;ALL THE OTHERS
+surge_ruleset=🚀 Main Group,[]FINAL
+
+
+;Main groups
+custom_proxy_group=🚀 Main Group`select`[]🌍 ALL Servers Auto`[]✔️ ECHO`[]✔️ FOXTROT`[]✔️ GOLF`[]✔️PREMIUM+HK`[]✔️ HOTEL`[]🅿️ PREMIUM SERVERS`[]☀️ Every Server`[]🇰🇷 Korea AUTO`[]DIRECT`[]🇭🇰 HK Servers`[]🇺🇸 US Servers`[]🇯🇵 JP Servers`.*(Korea|KOREA|KR|kr)`
+custom_proxy_group=🍿 Video Group`select`[]🚀 Main Group`[]🌍 ALL Servers Auto`[]🇰🇷 Korea AUTO`[]🇭🇰 HK Servers`[]🇺🇸 US Servers`[]🇯🇵 JP Servers`.*(Korea|KOREA|KR|kr)`
+custom_proxy_group=🇰🇷 Korea Group`select`[]🚀 Main Group`[]🌍 ALL Servers Auto`[]🇰🇷 Korea AUTO`[]🇭🇰 HK Servers`[]🇺🇸 US Servers`[]🇯🇵 JP Servers`.*(Korea|KOREA|KR|kr)`
+
+
+;Content specific groups
+custom_proxy_group=🇺🇸 US Media Group`select`[]🚀 Main Group`[]🌍 ALL Servers Auto`[]✔️ FOXTROT`[]✔️ GOLF`[]✔️PREMIUM+HK`[]✔️ HOTEL`[]🅿️ PREMIUM SERVERS`[]☀️ Every Server`[]🇰🇷 Korea AUTO`[]🇭🇰 HK Servers`[]🇺🇸 US Servers`[]🇯🇵 JP Servers`.*(Korea|KOREA|KR|kr)`[]DIRECT`
+custom_proxy_group=🇨🇳 China Group`select`[]🚀 Main Group`[]🌍 ALL Servers Auto`[]🇰🇷 Korea AUTO`[]🇭🇰 HK Servers`[]🇺🇸 US Servers`[]🇯🇵 JP Servers`.*(Korea|KOREA|KR|kr)`[]DIRECT`
+custom_proxy_group=🆎 AdBlock Group`select`[]🚀 Main Group`[]🌍 ALL Servers Auto`[]🇰🇷 Korea AUTO`[]🇭🇰 HK Servers`[]🇺🇸 US Servers`[]🇯🇵 JP Servers`.*(Korea|KOREA|KR|kr)`[]DIRECT`
+custom_proxy_group=🚽 Microsoft Group`select`[]🚀 Main Group`[]🌍 ALL Servers Auto`[]✔️ FOXTROT`[]✔️ GOLF`[]✔️PREMIUM+HK`[]✔️ HOTEL`[]🅿️ PREMIUM SERVERS`[]☀️ Every Server`[]🇰🇷 Korea AUTO`[]🇭🇰 HK Servers`[]🇺🇸 US Servers`[]🇯🇵 JP Servers`.*(Korea|KOREA|KR|kr)`[]DIRECT`
+custom_proxy_group=🍎 Apple Group`select`[]🚀 Main Group`[]🌍 ALL Servers Auto`[]🇰🇷 Korea AUTO`[]🇭🇰 HK Servers`[]🇺🇸 US Servers`[]🇯🇵 JP Servers`.*(Korea|KOREA|KR|kr)`[]DIRECT`
+custom_proxy_group=🎤 TikTok Group`select`[]🚀 Main Group`[]🌍 ALL Servers Auto`[]🇰🇷 Korea AUTO`[]🇭🇰 HK Servers`[]🇺🇸 US Servers`[]🇯🇵 JP Servers`.*(Korea|KOREA|KR|kr)`[]DIRECT`
+custom_proxy_group=🇬 GOOGLE GROUP`select`[]🚀 Main Group`[]🌍 ALL Servers Auto`[]✔️ FOXTROT`[]✔️ GOLF`[]✔️PREMIUM+HK`[]✔️ HOTEL`[]🅿️ PREMIUM SERVERS`[]☀️ Every Server`[]🇰🇷 Korea AUTO`[]🇭🇰 HK Servers`[]🇺🇸 US Servers`[]🇯🇵 JP Servers`.*(Korea|KOREA|KR|kr)`[]DIRECT`
+custom_proxy_group=🌐 Work`select`[]✔️ HOTEL`[]⚡ Work Auto`[]✔️ FOXTROT`[]✔️ GOLF`[]🇰🇷 Korea AUTO`[]🇺🇸 US Servers`[]🇯🇵 JP Servers`[]🚀 Main Group`[]DIRECT`.*(\[HOTEL\]|\[FOX\])`
+custom_proxy_group=🧾 Finance Group`select`[]🚀 Main Group`[]🌍 ALL Servers Auto`[]🇰🇷 Korea AUTO`[]🇭🇰 HK Servers`[]🇺🇸 US Servers`[]🇯🇵 JP Servers`.*(Korea|KOREA|KR|kr)`[]DIRECT`
+custom_proxy_group=🤖 AI GROUP`select`[]🚀 Main Group`[]🌍 ALL Servers Auto`[]✔️ FOXTROT`[]✔️ GOLF`[]✔️PREMIUM+HK`[]✔️ HOTEL`[]🅿️ PREMIUM SERVERS`[]☀️ Every Server`[]🇰🇷 Korea AUTO`[]🇭🇰 HK Servers`[]🇺🇸 US Servers`[]🇯🇵 JP Servers`.*(Korea|KOREA|KR|kr)`[]DIRECT`.*(Premium|premium|IEPL|\[EC\])`
+
+
+;GAMES 
+custom_proxy_group=🕹️ Games`select`[]🚀 Main Group`[]🌍 ALL Servers Auto`[]✔️ FOXTROT`[]✔️ GOLF`[]✔️PREMIUM+HK`[]✔️ HOTEL`[]🅿️ PREMIUM SERVERS`[]☀️ Every Server`[]🇰🇷 Korea AUTO`[]🇭🇰 HK Servers`[]🇺🇸 US Servers`[]🇯🇵 JP Servers`.*(Korea|KOREA|KR|kr)`[]DIRECT`
+;custom_proxy_group=🇸 Sony Group`select`[]🚀 Main Group`.*(Korea|KOREA|KR|kr)`[]DIRECT`
+custom_proxy_group=🇳 Nintendo Group`select`[]🚀 Main Group`[]🌍 ALL Servers Auto`[]🇰🇷 Korea AUTO`[]🇭🇰 HK Servers`[]🇺🇸 US Servers`[]🇯🇵 JP Servers`.*(Korea|KOREA|KR|kr)`[]DIRECT`
+;custom_proxy_group=🇸 Steam Group`select`[]🚀 Main Group`[]🌍 ALL Servers Auto`[]🇰🇷 Korea AUTO`[]🇭🇰 HK Servers`[]🇺🇸 US Servers`[]🇯🇵 JP Servers`.*(Korea|KOREA|KR|kr)`[]DIRECT`
+;custom_proxy_group=🇪 Epic Games Group`select`[]🚀 Main Group`[]🌍 ALL Servers Auto`[]🇰🇷 Korea AUTO`[]🇭🇰 HK Servers`[]🇺🇸 US Servers`[]🇯🇵 JP Servers`.*(Korea|KOREA|KR|kr)`[]DIRECT`
+
+;private groups
+custom_proxy_group=📦 Share Group`select`.*(IEPL USA)`[]DIRECT`
+custom_proxy_group=📬 Origin Group`select`[]DIRECT`[]⇝ Torrent Servers`.*(torrent|Torrent|TORRENT)`[]🚀 Main Group`[]🌍 ALL Servers Auto`[]✔️ FOXTROT`[]✔️ GOLF`[]✔️PREMIUM+HK`[]✔️ HOTEL`[]🅿️ PREMIUM SERVERS`[]☀️ Every Server`[]🇰🇷 Korea AUTO`[]🇭🇰 HK Servers`[]🇺🇸 US Servers`[]🇯🇵 JP Servers`.*(Korea|KOREA|KR|kr)`
+
+
+;servers
+;custom_proxy_group=⚖️ Load Balance Servers`load-balance`[]✔️ PROVIDER 3 AUTO`http://www.gstatic.com/generate_204`5
+custom_proxy_group=☀️ Every Server`select`.*`
+
+
+;Auto Select url-test
+custom_proxy_group=🇺🇸 US Servers`url-test`^(?!.*(IEPL)).*(\sUS\s|USA|美)`http://www.gstatic.com/generate_204`300,3,100
+custom_proxy_group=🇯🇵 JP Servers`url-test`.*(JP|JAPAN|Japan)`http://www.gstatic.com/generate_204`600,3,100
+custom_proxy_group=🇭🇰 HK Servers`url-test`.*(港|HK|Hong|HONG)`http://www.gstatic.com/generate_204`600,2,50
+custom_proxy_group=🇸🇬 Singapore Servers`url-test`^(?!.*(IEPL|USA)).*(🇸🇬|singapore|Singapore|SG)`http://www.gstatic.com/generate_204`600,2,50
+custom_proxy_group=⇝ Torrent Servers`url-test`.*(torrent|Torrent|TORRENT)`http://www.gstatic.com/generate_204`600,2,50
+custom_proxy_group=🌍 ALL Servers Auto`url-test`^(?!.*(SOMETHINGIDONTWANT|Whatsapp)).*`http://www.gstatic.com/generate_204`300,2,5
+
+
+;private servers config
+custom_proxy_group=✔️ FOXTROT`url-test`.*(\[FOX\])`http://www.gstatic.com/generate_204`300,5,50
+custom_proxy_group=✔️ GOLF`url-test`.*(\[GLF\])`http://www.gstatic.com/generate_204`300,5,50
+custom_proxy_group=✔️ HOTEL`url-test`.*(\[HOTEL\])`http://www.gstatic.com/generate_204`300,5,50
+custom_proxy_group=⚡ Work Auto`url-test`.*(\[HOTEL\]|\[FOX\])`https://www.example.com`900,5,50
+custom_proxy_group=✔️ ECHO`url-test`.*(\[EC\])`http://www.gstatic.com/generate_204`300,5,50
+custom_proxy_group=✔️PREMIUM+HK`url-test`^(?!.*(IEPL|Australia|USA)).*(PREMIUM|Premium|Hong|HONG|HK)`http://www.gstatic.com/generate_204`300,5,50
+
+custom_proxy_group=🇰🇷 Korea AUTO`url-test`^(?!.*(SOMETHINGIDONTWANT|SOMETHINGELSE)).*(KOREA|Korea|Hanguk|韩国)`http://www.gstatic.com/generate_204`300,5,50
+custom_proxy_group=🅿️ PREMIUM SERVERS`url-test`^(?!.*(IEPL|Australia|USA)).*(PREMIUM|Premium)`http://www.gstatic.com/generate_204`300,5,50
+
+include_remarks=.*
+;drop "nodes" that are only provider notices (plan dates, e-mail, remaining traffic...)
+exclude_remarks=(剩余|到期|套餐|流量|官网|重置|过期|客服|订阅|获取时间)
+

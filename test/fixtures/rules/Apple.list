@@ -1,0 +1,4 @@
+# Synthetic test list
+DOMAIN-SUFFIX,apple.example.com
+DOMAIN,www.apple.example.net
+DOMAIN-KEYWORD,applekw

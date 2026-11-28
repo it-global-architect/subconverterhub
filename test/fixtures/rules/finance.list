@@ -1,0 +1,4 @@
+# Synthetic test list
+DOMAIN-SUFFIX,finance.example.com
+DOMAIN,www.finance.example.net
+DOMAIN-KEYWORD,financekw

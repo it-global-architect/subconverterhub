@@ -1,0 +1,4 @@
+# Synthetic test list
+DOMAIN-SUFFIX,hulu.example.com
+DOMAIN,www.hulu.example.net
+DOMAIN-KEYWORD,hulukw

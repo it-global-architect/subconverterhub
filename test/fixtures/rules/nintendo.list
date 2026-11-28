@@ -1,0 +1,4 @@
+# Synthetic test list
+DOMAIN-SUFFIX,nintendo.example.com
+DOMAIN,www.nintendo.example.net
+DOMAIN-KEYWORD,nintendokw

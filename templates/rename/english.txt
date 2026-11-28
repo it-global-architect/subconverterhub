@@ -1,0 +1,116 @@
+# English node names.
+#
+# [translate]  alias | alias => Name    one pass, the longest alias wins, so file order does not matter
+# [replace]    "text" => "new text"      in file order; /regex/i => "$1" also works
+# [remove]     words and tags to delete
+# Chinese aliases match anywhere in a name; Latin aliases match whole words, ignoring case.
+
+[translate]
+# --- Asia ---
+新加坡 | 狮城 => Singapore
+日本 => Japan
+香港 => Hong Kong
+台湾 | 台灣 => Taiwan
+韩国 | 南韩 => Korea
+马来西亚 => Malaysia
+中国澳门 | 澳门 => Macau
+印度尼西亚 | 印尼 => Indonesia
+印度 => India
+泰国 => Thailand
+越南 => Vietnam
+菲律宾 => Philippines
+柬埔寨 => Cambodia
+尼泊尔 => Nepal
+孟加拉国 | 孟加拉 => Bangladesh
+巴基斯坦 => Pakistan
+哈萨克斯坦 => Kazakhstan
+蒙古 => Mongolia
+
+# --- Middle East ---
+阿联酋 | 迪拜 => UAE
+沙特阿拉伯 | 沙特 => Saudi Arabia
+以色列 => Israel
+伊拉克 => Iraq
+巴林 => Bahrain
+阿曼 => Oman
+卡塔尔 => Qatar
+土耳其 => Turkey
+
+# --- Americas ---
+United States | 美国 => USA
+加拿大 => Canada
+墨西哥 => Mexico
+巴西 => Brazil
+阿根廷 => Argentina
+智利 => Chile
+秘鲁 => Peru
+哥伦比亚 => Colombia
+厄瓜多尔 => Ecuador
+
+# --- US cities ---
+洛杉矶 => Los Angeles
+圣何塞 | 圣荷西 => San Jose
+西雅图 => Seattle
+纽约 => New York
+芝加哥 => Chicago
+达拉斯 => Dallas
+亚特兰大 => Atlanta
+迈阿密 => Miami
+硅谷 => Silicon Valley
+
+# --- Europe ---
+英国 => UK
+德国 => Germany
+法国 => France
+荷兰 => Netherlands
+西班牙 => Spain
+意大利 => Italy
+葡萄牙 => Portugal
+瑞士 => Switzerland
+瑞典 => Sweden
+挪威 => Norway
+芬兰 => Finland
+丹麦 => Denmark
+冰岛 => Iceland
+爱尔兰 => Ireland
+比利时 => Belgium
+奥地利 => Austria
+波兰 => Poland
+捷克共和国 | 捷克 => Czech Republic
+匈牙利 => Hungary
+罗马尼亚 => Romania
+保加利亚 => Bulgaria
+塞尔维亚 => Serbia
+希腊 => Greece
+爱沙尼亚 => Estonia
+拉脱维亚 => Latvia
+立陶宛 => Lithuania
+乌克兰 => Ukraine
+俄罗斯 => Russia
+
+# --- Africa and Oceania ---
+南非 => South Africa
+埃及 => Egypt
+尼日利亚 => Nigeria
+澳大利亚 | 澳洲 => Australia
+新西兰 => New Zealand
+
+# --- Plan words ---
+试用 => Trial
+
+[remove]
+# Line quality and type: useful to the provider, noise in a menu
+极速 | 推荐 | 家宽 | 中转 | 原生 | 优化 | 低延迟 | 游戏 | 流媒体
+直连 | 专线
+
+# Marketing tags
+"[CN]" | "(Recommended)"
+IEPL | IPLC | BGP
+公网 | 入口 | 落地 | 倍率 | 专用 | 高级 | 节点 | 线路 | 通道 | 数据中心
+精品 | 优选 | 高速 | 稳定
+
+[options]
+# characters turned into spaces
+separators = "_|"
+# drop words that only repeat a [tag], e.g. "[Japan] Japan 01" -> "[Japan] 01"
+dedupe = tags

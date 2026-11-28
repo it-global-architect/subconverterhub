@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>SubconverterHub setup</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b7a70'/%3E%3Cpath d='M7 11h7l4 5-4 5H7M18 16h7' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="setup-body">
+<main class="setup">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M7 11h7l4 5-4 5H7M18 16h7"/></svg>
+    <span>SubconverterHub</span>
+  </div>
+  <h1>Welcome</h1>
+  <p class="lead">A few choices and your subscription hub is ready. You can change all of them later in Settings.</p>
+
+  <form class="card" id="setup-form" autocomplete="off">
+    <h2>1. Language</h2>
+    <div class="grid-2 tight">
+      <label class="field"><span>Admin language</span>
+        <select id="s-ui">
+          <option value="auto">Follow the browser</option>
+          <option value="zh-CN" lang="zh-CN" translate="no">中文 (Chinese)</option>
+          <option value="en" lang="en" translate="no">English</option>
+        </select>
+      </label>
+      <label class="field"><span>Config language</span>
+        <select id="s-cl">
+          <option value="en" lang="en" translate="no">English: 🚀 Main Group, 🐟 Other…</option>
+          <option value="zh-CN" lang="zh-CN" translate="no">中文：🚀 节点选择、🐟 漏网之鱼…</option>
+        </select>
+        <span class="hint">Names of the built-in groups as they appear in OpenClash.</span>
+      </label>
+    </div>
+
+    <div id="s-pw-block">
+      <h2 class="sep">2. Admin password</h2>
+      <div class="grid-2 tight">
+        <label class="field"><span>Password</span><input type="password" id="s-pw1" autocomplete="new-password" minlength="6"></label>
+        <label class="field"><span>Repeat the password</span><input type="password" id="s-pw2" autocomplete="new-password" minlength="6"></label>
+      </div>
+      <p class="muted" id="s-user-note"></p>
+    </div>
+    <p class="muted" id="s-pw-env" hidden>The admin password comes from the ADMIN_PASS variable. Change it later in Settings.</p>
+
+    <h2 class="sep">3. Start from</h2>
+    <label class="checkline"><input type="radio" name="s-mode" value="fresh" checked> <span>Factory defaults <span class="hint">No providers yet; groups for Hong Kong, Japan, AI services and streaming; China traffic and your LAN go direct. Rule lists are downloaded from their public sources.</span></span></label>
+    <label class="checkline"><input type="radio" name="s-mode" value="restore"> <span>A backup file <span class="hint">Everything comes back as it was, including the admin password stored in the backup.</span></span></label>
+    <div id="s-restore" hidden>
+      <div class="field"><span>Backup file</span>
+        <div class="filepick"><label class="btn ghost" for="s-file">Choose a file…</label><input type="file" id="s-file" accept=".gz,.enc,.tgz,application/gzip,application/octet-stream"><span class="fname" id="s-fname">No file chosen</span></div></div>
+      <label class="field" id="s-pass-wrap" hidden><span>Passphrase of this backup</span><input type="password" id="s-pass" autocomplete="off"></label>
+    </div>
+
+    <h2 class="sep">4. Subscription access</h2>
+    <label class="checkline"><input type="checkbox" id="s-token"> <span>Protect /sub with an access token <span class="hint">Recommended when other people can reach this server. The subscription URL then carries ?token=…</span></span></label>
+
+    <div class="messages" id="s-msg"></div>
+    <div class="form-actions"><button class="btn primary" type="submit" id="s-go">Finish setup</button></div>
+  </form>
+
+  <div class="card" id="s-done" hidden>
+    <h2>Setup finished</h2>
+    <p id="s-done-text"></p>
+    <div class="form-actions"><a class="btn primary" href="./">Open the admin</a></div>
+  </div>
+</main>
+<script src="i18n.js"></script>
+<script src="setup.js"></script>
+</body>
+</html>

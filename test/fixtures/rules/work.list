@@ -1,0 +1,4 @@
+# Synthetic test list
+DOMAIN-SUFFIX,work.example.com
+DOMAIN,www.work.example.net
+DOMAIN-KEYWORD,workkw

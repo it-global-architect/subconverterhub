@@ -1,0 +1,661 @@
+{
+ "proxies": [
+  "Basic Plan 1 [FOX]",
+  "🇦🇪 United Arab Emirates 01 [GLF]",
+  "🇫🇷 P2P SERVER (France) [FOX]",
+  "🇭🇰 Hong Kong 01 [EC]",
+  "🇭🇰 Hong Kong 01 [FOX]",
+  "🇭🇰 Hong Kong 20 [Premium] [GLF]",
+  "🇭🇰 [Hong Kong] 05 [HOTEL]",
+  "🇯🇵 Japan 02 [EC]",
+  "🇯🇵 Japan 22 [Premium] [GLF]",
+  "🇯🇵 [Japan] 11 [HOTEL]",
+  "🇰🇷 Korea 01 [GLF]",
+  "🇰🇷 Korea [FOX]",
+  "🇰🇷 Korea [FOX] 2",
+  "🇰🇷 [Korea] [HOTEL]",
+  "🇸🇬 Singapore 01 [EC]",
+  "🇸🇬 Singapore 03 [GLF]",
+  "🇺🇸 USA Los Angeles [FOX]",
+  "🇺🇸 USA Seattle 04 [GLF]",
+  "🇺🇸 [USA] IEPL 02 [HOTEL]"
+ ],
+ "groups": [
+  {
+   "name": "🚀 Main Group",
+   "type": "select",
+   "proxies": [
+    "🌍 ALL Servers Auto",
+    "✔️ ECHO",
+    "✔️ FOXTROT",
+    "✔️ GOLF",
+    "✔️PREMIUM+HK",
+    "✔️ HOTEL",
+    "🅿️ PREMIUM SERVERS",
+    "☀️ Every Server",
+    "🇰🇷 Korea AUTO",
+    "DIRECT",
+    "🇭🇰 HK Servers",
+    "🇺🇸 US Servers",
+    "🇯🇵 JP Servers",
+    "🇰🇷 Korea 01 [GLF]",
+    "🇰🇷 Korea [FOX]",
+    "🇰🇷 Korea [FOX] 2",
+    "🇰🇷 [Korea] [HOTEL]"
+   ]
+  },
+  {
+   "name": "🍿 Video Group",
+   "type": "select",
+   "proxies": [
+    "🚀 Main Group",
+    "🌍 ALL Servers Auto",
+    "✔️ FOXTROT",
+    "✔️ GOLF",
+    "✔️ HOTEL",
+    "✔️ ECHO",
+    "🇰🇷 Korea AUTO",
+    "🇭🇰 HK Servers",
+    "🇺🇸 US Servers",
+    "🇯🇵 JP Servers",
+    "🇰🇷 Korea 01 [GLF]",
+    "🇰🇷 Korea [FOX]",
+    "🇰🇷 Korea [FOX] 2",
+    "🇰🇷 [Korea] [HOTEL]"
+   ]
+  },
+  {
+   "name": "🇰🇷 Korea Group",
+   "type": "select",
+   "proxies": [
+    "🚀 Main Group",
+    "🌍 ALL Servers Auto",
+    "✔️ FOXTROT",
+    "✔️ GOLF",
+    "✔️ HOTEL",
+    "✔️ ECHO",
+    "🇰🇷 Korea AUTO",
+    "🇭🇰 HK Servers",
+    "🇺🇸 US Servers",
+    "🇯🇵 JP Servers",
+    "🇰🇷 Korea 01 [GLF]",
+    "🇰🇷 Korea [FOX]",
+    "🇰🇷 Korea [FOX] 2",
+    "🇰🇷 [Korea] [HOTEL]"
+   ]
+  },
+  {
+   "name": "🇺🇸 US Media Group",
+   "type": "select",
+   "proxies": [
+    "🚀 Main Group",
+    "🌍 ALL Servers Auto",
+    "✔️ FOXTROT",
+    "✔️ GOLF",
+    "✔️PREMIUM+HK",
+    "✔️ HOTEL",
+    "✔️ ECHO",
+    "🅿️ PREMIUM SERVERS",
+    "☀️ Every Server",
+    "🇰🇷 Korea AUTO",
+    "🇭🇰 HK Servers",
+    "🇺🇸 US Servers",
+    "🇯🇵 JP Servers",
+    "🇰🇷 Korea 01 [GLF]",
+    "🇰🇷 Korea [FOX]",
+    "🇰🇷 Korea [FOX] 2",
+    "🇰🇷 [Korea] [HOTEL]",
+    "DIRECT"
+   ]
+  },
+  {
+   "name": "🇨🇳 China Group",
+   "type": "select",
+   "proxies": [
+    "🚀 Main Group",
+    "🌍 ALL Servers Auto",
+    "✔️ FOXTROT",
+    "✔️ GOLF",
+    "✔️ HOTEL",
+    "✔️ ECHO",
+    "🇰🇷 Korea AUTO",
+    "🇭🇰 HK Servers",
+    "🇺🇸 US Servers",
+    "🇯🇵 JP Servers",
+    "🇰🇷 Korea 01 [GLF]",
+    "🇰🇷 Korea [FOX]",
+    "🇰🇷 Korea [FOX] 2",
+    "🇰🇷 [Korea] [HOTEL]",
+    "DIRECT"
+   ]
+  },
+  {
+   "name": "🆎 AdBlock Group",
+   "type": "select",
+   "proxies": [
+    "🚀 Main Group",
+    "🌍 ALL Servers Auto",
+    "✔️ FOXTROT",
+    "✔️ GOLF",
+    "✔️ HOTEL",
+    "✔️ ECHO",
+    "🇰🇷 Korea AUTO",
+    "🇭🇰 HK Servers",
+    "🇺🇸 US Servers",
+    "🇯🇵 JP Servers",
+    "🇰🇷 Korea 01 [GLF]",
+    "🇰🇷 Korea [FOX]",
+    "🇰🇷 Korea [FOX] 2",
+    "🇰🇷 [Korea] [HOTEL]",
+    "DIRECT"
+   ]
+  },
+  {
+   "name": "🚽 Microsoft Group",
+   "type": "select",
+   "proxies": [
+    "🚀 Main Group",
+    "🌍 ALL Servers Auto",
+    "✔️ FOXTROT",
+    "✔️ GOLF",
+    "✔️PREMIUM+HK",
+    "✔️ HOTEL",
+    "✔️ ECHO",
+    "🅿️ PREMIUM SERVERS",
+    "☀️ Every Server",
+    "🇰🇷 Korea AUTO",
+    "🇭🇰 HK Servers",
+    "🇺🇸 US Servers",
+    "🇯🇵 JP Servers",
+    "🇰🇷 Korea 01 [GLF]",
+    "🇰🇷 Korea [FOX]",
+    "🇰🇷 Korea [FOX] 2",
+    "🇰🇷 [Korea] [HOTEL]",
+    "DIRECT"
+   ]
+  },
+  {
+   "name": "🍎 Apple Group",
+   "type": "select",
+   "proxies": [
+    "🚀 Main Group",
+    "🌍 ALL Servers Auto",
+    "✔️ FOXTROT",
+    "✔️ GOLF",
+    "✔️ HOTEL",
+    "✔️ ECHO",
+    "🇰🇷 Korea AUTO",
+    "🇭🇰 HK Servers",
+    "🇺🇸 US Servers",
+    "🇯🇵 JP Servers",
+    "🇰🇷 Korea 01 [GLF]",
+    "🇰🇷 Korea [FOX]",
+    "🇰🇷 Korea [FOX] 2",
+    "🇰🇷 [Korea] [HOTEL]",
+    "DIRECT"
+   ]
+  },
+  {
+   "name": "🎤 TikTok Group",
+   "type": "select",
+   "proxies": [
+    "🚀 Main Group",
+    "🌍 ALL Servers Auto",
+    "✔️ FOXTROT",
+    "✔️ GOLF",
+    "✔️ HOTEL",
+    "✔️ ECHO",
+    "🇰🇷 Korea AUTO",
+    "🇭🇰 HK Servers",
+    "🇺🇸 US Servers",
+    "🇯🇵 JP Servers",
+    "🇰🇷 Korea 01 [GLF]",
+    "🇰🇷 Korea [FOX]",
+    "🇰🇷 Korea [FOX] 2",
+    "🇰🇷 [Korea] [HOTEL]",
+    "DIRECT"
+   ]
+  },
+  {
+   "name": "🇬 GOOGLE GROUP",
+   "type": "select",
+   "proxies": [
+    "🚀 Main Group",
+    "🌍 ALL Servers Auto",
+    "✔️ FOXTROT",
+    "✔️ GOLF",
+    "✔️PREMIUM+HK",
+    "✔️ HOTEL",
+    "✔️ ECHO",
+    "🅿️ PREMIUM SERVERS",
+    "☀️ Every Server",
+    "🇰🇷 Korea AUTO",
+    "🇭🇰 HK Servers",
+    "🇺🇸 US Servers",
+    "🇯🇵 JP Servers",
+    "🇰🇷 Korea 01 [GLF]",
+    "🇰🇷 Korea [FOX]",
+    "🇰🇷 Korea [FOX] 2",
+    "🇰🇷 [Korea] [HOTEL]",
+    "DIRECT"
+   ]
+  },
+  {
+   "name": "🌐 Work",
+   "type": "select",
+   "proxies": [
+    "✔️ HOTEL",
+    "⚡ Work Auto",
+    "✔️ FOXTROT",
+    "✔️ GOLF",
+    "🇰🇷 Korea AUTO",
+    "🇺🇸 US Servers",
+    "🇯🇵 JP Servers",
+    "🚀 Main Group",
+    "🌍 ALL Servers Auto",
+    "✔️ ECHO",
+    "DIRECT",
+    "Basic Plan 1 [FOX]",
+    "🇫🇷 P2P SERVER (France) [FOX]",
+    "🇭🇰 Hong Kong 01 [FOX]",
+    "🇭🇰 [Hong Kong] 05 [HOTEL]",
+    "🇯🇵 [Japan] 11 [HOTEL]",
+    "🇰🇷 Korea [FOX]",
+    "🇰🇷 Korea [FOX] 2",
+    "🇰🇷 [Korea] [HOTEL]",
+    "🇺🇸 USA Los Angeles [FOX]",
+    "🇺🇸 [USA] IEPL 02 [HOTEL]"
+   ]
+  },
+  {
+   "name": "🧾 Finance Group",
+   "type": "select",
+   "proxies": [
+    "🚀 Main Group",
+    "🌍 ALL Servers Auto",
+    "✔️ FOXTROT",
+    "✔️ GOLF",
+    "✔️ HOTEL",
+    "✔️ ECHO",
+    "🇰🇷 Korea AUTO",
+    "🇭🇰 HK Servers",
+    "🇺🇸 US Servers",
+    "🇯🇵 JP Servers",
+    "🇰🇷 Korea 01 [GLF]",
+    "🇰🇷 Korea [FOX]",
+    "🇰🇷 Korea [FOX] 2",
+    "🇰🇷 [Korea] [HOTEL]",
+    "DIRECT"
+   ]
+  },
+  {
+   "name": "🤖 AI GROUP",
+   "type": "select",
+   "proxies": [
+    "🚀 Main Group",
+    "🌍 ALL Servers Auto",
+    "✔️ FOXTROT",
+    "✔️ GOLF",
+    "✔️PREMIUM+HK",
+    "✔️ HOTEL",
+    "✔️ ECHO",
+    "🅿️ PREMIUM SERVERS",
+    "☀️ Every Server",
+    "🇰🇷 Korea AUTO",
+    "🇭🇰 HK Servers",
+    "🇺🇸 US Servers",
+    "🇯🇵 JP Servers",
+    "🇰🇷 Korea 01 [GLF]",
+    "🇰🇷 Korea [FOX]",
+    "🇰🇷 Korea [FOX] 2",
+    "🇰🇷 [Korea] [HOTEL]",
+    "DIRECT",
+    "🇭🇰 Hong Kong 01 [EC]",
+    "🇭🇰 Hong Kong 20 [Premium] [GLF]",
+    "🇯🇵 Japan 02 [EC]",
+    "🇯🇵 Japan 22 [Premium] [GLF]",
+    "🇸🇬 Singapore 01 [EC]",
+    "🇺🇸 [USA] IEPL 02 [HOTEL]"
+   ]
+  },
+  {
+   "name": "🕹️ Games",
+   "type": "select",
+   "proxies": [
+    "🚀 Main Group",
+    "🌍 ALL Servers Auto",
+    "✔️ FOXTROT",
+    "✔️ GOLF",
+    "✔️PREMIUM+HK",
+    "✔️ HOTEL",
+    "✔️ ECHO",
+    "🅿️ PREMIUM SERVERS",
+    "☀️ Every Server",
+    "🇰🇷 Korea AUTO",
+    "🇭🇰 HK Servers",
+    "🇺🇸 US Servers",
+    "🇯🇵 JP Servers",
+    "🇰🇷 Korea 01 [GLF]",
+    "🇰🇷 Korea [FOX]",
+    "🇰🇷 Korea [FOX] 2",
+    "🇰🇷 [Korea] [HOTEL]",
+    "DIRECT"
+   ]
+  },
+  {
+   "name": "🇳 Nintendo Group",
+   "type": "select",
+   "proxies": [
+    "🚀 Main Group",
+    "🌍 ALL Servers Auto",
+    "✔️ FOXTROT",
+    "✔️ GOLF",
+    "✔️ HOTEL",
+    "✔️ ECHO",
+    "🇰🇷 Korea AUTO",
+    "🇭🇰 HK Servers",
+    "🇺🇸 US Servers",
+    "🇯🇵 JP Servers",
+    "🇰🇷 Korea 01 [GLF]",
+    "🇰🇷 Korea [FOX]",
+    "🇰🇷 Korea [FOX] 2",
+    "🇰🇷 [Korea] [HOTEL]",
+    "DIRECT"
+   ]
+  },
+  {
+   "name": "📦 Share Group",
+   "type": "select",
+   "proxies": [
+    "DIRECT",
+    "🚀 Main Group",
+    "🌍 ALL Servers Auto",
+    "✔️ FOXTROT",
+    "✔️ GOLF",
+    "✔️ HOTEL",
+    "✔️ ECHO"
+   ]
+  },
+  {
+   "name": "📬 Origin Group",
+   "type": "select",
+   "proxies": [
+    "DIRECT",
+    "⇝ Torrent Servers",
+    "🚀 Main Group",
+    "🌍 ALL Servers Auto",
+    "✔️ FOXTROT",
+    "✔️ GOLF",
+    "✔️PREMIUM+HK",
+    "✔️ HOTEL",
+    "✔️ ECHO",
+    "🅿️ PREMIUM SERVERS",
+    "☀️ Every Server",
+    "🇰🇷 Korea AUTO",
+    "🇭🇰 HK Servers",
+    "🇺🇸 US Servers",
+    "🇯🇵 JP Servers",
+    "🇰🇷 Korea 01 [GLF]",
+    "🇰🇷 Korea [FOX]",
+    "🇰🇷 Korea [FOX] 2",
+    "🇰🇷 [Korea] [HOTEL]"
+   ]
+  },
+  {
+   "name": "☀️ Every Server",
+   "type": "select",
+   "proxies": [
+    "Basic Plan 1 [FOX]",
+    "🇦🇪 United Arab Emirates 01 [GLF]",
+    "🇫🇷 P2P SERVER (France) [FOX]",
+    "🇭🇰 Hong Kong 01 [EC]",
+    "🇭🇰 Hong Kong 01 [FOX]",
+    "🇭🇰 Hong Kong 20 [Premium] [GLF]",
+    "🇭🇰 [Hong Kong] 05 [HOTEL]",
+    "🇯🇵 Japan 02 [EC]",
+    "🇯🇵 Japan 22 [Premium] [GLF]",
+    "🇯🇵 [Japan] 11 [HOTEL]",
+    "🇰🇷 Korea 01 [GLF]",
+    "🇰🇷 Korea [FOX]",
+    "🇰🇷 Korea [FOX] 2",
+    "🇰🇷 [Korea] [HOTEL]",
+    "🇸🇬 Singapore 01 [EC]",
+    "🇸🇬 Singapore 03 [GLF]",
+    "🇺🇸 USA Los Angeles [FOX]",
+    "🇺🇸 USA Seattle 04 [GLF]",
+    "🇺🇸 [USA] IEPL 02 [HOTEL]"
+   ]
+  },
+  {
+   "name": "🇺🇸 US Servers",
+   "type": "url-test",
+   "proxies": [
+    "🇺🇸 USA Los Angeles [FOX]",
+    "🇺🇸 USA Seattle 04 [GLF]"
+   ]
+  },
+  {
+   "name": "🇯🇵 JP Servers",
+   "type": "url-test",
+   "proxies": [
+    "🇯🇵 Japan 02 [EC]",
+    "🇯🇵 Japan 22 [Premium] [GLF]",
+    "🇯🇵 [Japan] 11 [HOTEL]"
+   ]
+  },
+  {
+   "name": "🇭🇰 HK Servers",
+   "type": "url-test",
+   "proxies": [
+    "🇭🇰 Hong Kong 01 [EC]",
+    "🇭🇰 Hong Kong 01 [FOX]",
+    "🇭🇰 Hong Kong 20 [Premium] [GLF]",
+    "🇭🇰 [Hong Kong] 05 [HOTEL]"
+   ]
+  },
+  {
+   "name": "🇸🇬 Singapore Servers",
+   "type": "url-test",
+   "proxies": [
+    "🇸🇬 Singapore 01 [EC]",
+    "🇸🇬 Singapore 03 [GLF]"
+   ]
+  },
+  {
+   "name": "⇝ Torrent Servers",
+   "type": "url-test",
+   "proxies": [
+    "DIRECT"
+   ]
+  },
+  {
+   "name": "🌍 ALL Servers Auto",
+   "type": "url-test",
+   "proxies": [
+    "Basic Plan 1 [FOX]",
+    "🇦🇪 United Arab Emirates 01 [GLF]",
+    "🇫🇷 P2P SERVER (France) [FOX]",
+    "🇭🇰 Hong Kong 01 [EC]",
+    "🇭🇰 Hong Kong 01 [FOX]",
+    "🇭🇰 Hong Kong 20 [Premium] [GLF]",
+    "🇭🇰 [Hong Kong] 05 [HOTEL]",
+    "🇯🇵 Japan 02 [EC]",
+    "🇯🇵 Japan 22 [Premium] [GLF]",
+    "🇯🇵 [Japan] 11 [HOTEL]",
+    "🇰🇷 Korea 01 [GLF]",
+    "🇰🇷 Korea [FOX]",
+    "🇰🇷 Korea [FOX] 2",
+    "🇰🇷 [Korea] [HOTEL]",
+    "🇸🇬 Singapore 01 [EC]",
+    "🇸🇬 Singapore 03 [GLF]",
+    "🇺🇸 USA Los Angeles [FOX]",
+    "🇺🇸 USA Seattle 04 [GLF]",
+    "🇺🇸 [USA] IEPL 02 [HOTEL]"
+   ]
+  },
+  {
+   "name": "✔️ FOXTROT",
+   "type": "url-test",
+   "proxies": [
+    "Basic Plan 1 [FOX]",
+    "🇫🇷 P2P SERVER (France) [FOX]",
+    "🇭🇰 Hong Kong 01 [FOX]",
+    "🇰🇷 Korea [FOX]",
+    "🇰🇷 Korea [FOX] 2",
+    "🇺🇸 USA Los Angeles [FOX]"
+   ]
+  },
+  {
+   "name": "✔️ GOLF",
+   "type": "url-test",
+   "proxies": [
+    "🇦🇪 United Arab Emirates 01 [GLF]",
+    "🇭🇰 Hong Kong 20 [Premium] [GLF]",
+    "🇯🇵 Japan 22 [Premium] [GLF]",
+    "🇰🇷 Korea 01 [GLF]",
+    "🇸🇬 Singapore 03 [GLF]",
+    "🇺🇸 USA Seattle 04 [GLF]"
+   ]
+  },
+  {
+   "name": "✔️ HOTEL",
+   "type": "url-test",
+   "proxies": [
+    "🇭🇰 [Hong Kong] 05 [HOTEL]",
+    "🇯🇵 [Japan] 11 [HOTEL]",
+    "🇰🇷 [Korea] [HOTEL]",
+    "🇺🇸 [USA] IEPL 02 [HOTEL]"
+   ]
+  },
+  {
+   "name": "✔️ ECHO",
+   "type": "url-test",
+   "proxies": [
+    "🇭🇰 Hong Kong 01 [EC]",
+    "🇯🇵 Japan 02 [EC]",
+    "🇸🇬 Singapore 01 [EC]"
+   ]
+  },
+  {
+   "name": "⚡ Work Auto",
+   "type": "url-test",
+   "proxies": [
+    "Basic Plan 1 [FOX]",
+    "🇫🇷 P2P SERVER (France) [FOX]",
+    "🇭🇰 Hong Kong 01 [FOX]",
+    "🇭🇰 [Hong Kong] 05 [HOTEL]",
+    "🇯🇵 [Japan] 11 [HOTEL]",
+    "🇰🇷 Korea [FOX]",
+    "🇰🇷 Korea [FOX] 2",
+    "🇰🇷 [Korea] [HOTEL]",
+    "🇺🇸 USA Los Angeles [FOX]",
+    "🇺🇸 [USA] IEPL 02 [HOTEL]"
+   ]
+  },
+  {
+   "name": "✔️PREMIUM+HK",
+   "type": "url-test",
+   "proxies": [
+    "🇭🇰 Hong Kong 01 [EC]",
+    "🇭🇰 Hong Kong 01 [FOX]",
+    "🇭🇰 Hong Kong 20 [Premium] [GLF]",
+    "🇭🇰 [Hong Kong] 05 [HOTEL]",
+    "🇯🇵 Japan 22 [Premium] [GLF]"
+   ]
+  },
+  {
+   "name": "🇰🇷 Korea AUTO",
+   "type": "url-test",
+   "proxies": [
+    "🇰🇷 Korea 01 [GLF]",
+    "🇰🇷 Korea [FOX]",
+    "🇰🇷 Korea [FOX] 2",
+    "🇰🇷 [Korea] [HOTEL]"
+   ]
+  },
+  {
+   "name": "🅿️ PREMIUM SERVERS",
+   "type": "url-test",
+   "proxies": [
+    "🇭🇰 Hong Kong 20 [Premium] [GLF]",
+    "🇯🇵 Japan 22 [Premium] [GLF]"
+   ]
+  }
+ ],
+ "rules": [
+  "RULE-SET,work,🌐 Work",
+  "RULE-SET,finance,🧾 Finance Group",
+  "RULE-SET,ai,🤖 AI GROUP",
+  "RULE-SET,games,🕹️ Games",
+  "RULE-SET,nintendo,🇳 Nintendo Group",
+  "RULE-SET,share,📦 Share Group",
+  "RULE-SET,origin,📬 Origin Group",
+  "RULE-SET,korea,🇰🇷 Korea Group",
+  "RULE-SET,google_media,🇬 GOOGLE GROUP",
+  "RULE-SET,GoogleCN,🇬 GOOGLE GROUP",
+  "RULE-SET,HBO,🍿 Video Group",
+  "RULE-SET,amazon-primevideo,🍿 Video Group",
+  "RULE-SET,Netflix,🍿 Video Group",
+  "RULE-SET,DisneyPlus,🍿 Video Group",
+  "RULE-SET,us-media,🇺🇸 US Media Group",
+  "RULE-SET,Hulu,🇺🇸 US Media Group",
+  "RULE-SET,microsoft,🚽 Microsoft Group",
+  "RULE-SET,OneDrive,🚽 Microsoft Group",
+  "RULE-SET,Bing,🚽 Microsoft Group",
+  "RULE-SET,Xbox,🚽 Microsoft Group",
+  "RULE-SET,BanAD,🆎 AdBlock Group",
+  "RULE-SET,TikTok,🎤 TikTok Group",
+  "RULE-SET,Apple,🍎 Apple Group",
+  "RULE-SET,Telegram,🚀 Main Group",
+  "RULE-SET,Discord,🚀 Main Group",
+  "RULE-SET,AppleTV,🚀 Main Group",
+  "RULE-SET,main,🚀 Main Group",
+  "RULE-SET,LocalAreaNetwork,🇨🇳 China Group",
+  "RULE-SET,BilibiliHMT,🇨🇳 China Group",
+  "RULE-SET,ChinaMedia,🇨🇳 China Group",
+  "RULE-SET,ChinaIp,🇨🇳 China Group",
+  "RULE-SET,ChinaCompanyIp,🇨🇳 China Group",
+  "RULE-SET,china-domain,🇨🇳 China Group",
+  "RULE-SET,korea-ip,🇰🇷 Korea Group",
+  "GEOIP,CN,🇨🇳 China Group",
+  "MATCH,🚀 Main Group"
+ ],
+ "ruleProviders": [
+  "work",
+  "finance",
+  "ai",
+  "games",
+  "nintendo",
+  "share",
+  "origin",
+  "korea",
+  "google_media",
+  "GoogleCN",
+  "HBO",
+  "amazon-primevideo",
+  "Netflix",
+  "DisneyPlus",
+  "us-media",
+  "Hulu",
+  "microsoft",
+  "OneDrive",
+  "Bing",
+  "Xbox",
+  "BanAD",
+  "TikTok",
+  "Apple",
+  "Telegram",
+  "Discord",
+  "AppleTV",
+  "main",
+  "LocalAreaNetwork",
+  "BilibiliHMT",
+  "ChinaMedia",
+  "ChinaIp",
+  "ChinaCompanyIp",
+  "china-domain",
+  "korea-ip"
+ ],
+ "expandedRules": 101,
+ "expandedSha256": "f5659da71300d3b7d24573aa88280c09002e6b02dcb770e67c18667f72f9e55c"
+}

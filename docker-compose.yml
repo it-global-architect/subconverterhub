@@ -1,0 +1,13 @@
+services:
+  subconverterhub:
+    image: ghcr.io/it-global-architect/subconverterhub:latest
+    build: .
+    container_name: subconverterhub
+    restart: unless-stopped
+    ports:
+      - "8080:8080"   # change the left number to use another port on the host
+    volumes:
+      - subconverterhub-data:/data
+
+volumes:
+  subconverterhub-data:

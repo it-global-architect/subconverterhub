@@ -1,0 +1,4 @@
+# Synthetic test list
+DOMAIN-SUFFIX,googlemedia.example.com
+DOMAIN,www.googlemedia.example.net
+DOMAIN-KEYWORD,googlemediakw

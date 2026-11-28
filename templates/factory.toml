@@ -1,0 +1,46 @@
+[custom]
+;SubconverterHub factory setup. Edit it in the admin: Server groups, Rule groups, Rulesets.
+;Rulesets are checked from the top: your own (custom) lists first, then built-in lists,
+;then inline rules. []FINAL is always the last rule.
+
+;--- custom lists
+surge_ruleset={{ai}},rules/ai-more.list
+
+;--- built-in lists (downloaded from their public source and kept up to date)
+surge_ruleset={{direct}},rules/Lan.list
+surge_ruleset={{ai}},rules/OpenAI.list
+surge_ruleset={{ai}},rules/Claude.list
+surge_ruleset={{ai}},rules/Gemini.list
+surge_ruleset={{ai}},rules/Copilot.list
+surge_ruleset={{media}},rules/YouTube.list
+surge_ruleset={{media}},rules/Netflix.list
+surge_ruleset={{media}},rules/PrimeVideo.list
+surge_ruleset={{media}},rules/Disney.list
+surge_ruleset={{media}},rules/HBO.list
+surge_ruleset={{media}},rules/Hulu.list
+surge_ruleset={{media}},rules/Spotify.list
+surge_ruleset={{media}},rules/TikTok.list
+surge_ruleset={{direct}},rules/ChinaDomain.list
+surge_ruleset={{direct}},rules/ChinaCompanyIp.list
+
+;--- inline rules
+surge_ruleset={{direct}},[]GEOIP,CN
+surge_ruleset={{other}},[]FINAL
+
+;--- rule groups (the menus in OpenClash)
+custom_proxy_group={{main}}`select`[]{{all}}`[]{{failover}}`[]{{hk}}`[]{{jp}}`[]@providers`[]DIRECT
+custom_proxy_group={{ai}}`select`[]{{main}}`[]{{jp}}`[]{{all}}`[]{{failover}}`[]@providers
+custom_proxy_group={{media}}`select`[]{{main}}`[]{{hk}}`[]{{jp}}`[]{{all}}`[]{{failover}}`[]@providers`[]DIRECT
+custom_proxy_group={{direct}}`select`[]DIRECT`[]{{main}}`[]{{failover}}
+custom_proxy_group={{other}}`select`[]{{main}}`[]{{all}}`[]{{failover}}`[]@providers`[]DIRECT
+
+;--- server groups (picked by name)
+custom_proxy_group={{hk}}`url-test`.*(港|🇭🇰|HK|Hong Kong|HongKong|HONG KONG)`http://www.gstatic.com/generate_204`300,5,50
+custom_proxy_group={{jp}}`url-test`.*(日本|🇯🇵|JP|Japan|JAPAN|东京|大阪|Tokyo|Osaka)`http://www.gstatic.com/generate_204`300,5,50
+custom_proxy_group={{all}}`url-test`@all`http://www.gstatic.com/generate_204`300,5,50
+;the first provider group that answers, in provider order (new providers join automatically)
+custom_proxy_group={{failover}}`fallback`[]@providers`http://www.gstatic.com/generate_204`60,5,50
+custom_proxy_group=✔️ {provider}`url-test`@provider`http://www.gstatic.com/generate_204`300,5,50
+
+;drop "nodes" that are only provider notices (plan dates, remaining traffic, contact)
+exclude_remarks=(剩余流量|套餐到期|过期时间|到期时间|官网|客服|获取时间)

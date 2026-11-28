@@ -1,0 +1,4 @@
+# Synthetic test list
+DOMAIN-SUFFIX,discord.example.com
+DOMAIN,www.discord.example.net
+DOMAIN-KEYWORD,discordkw

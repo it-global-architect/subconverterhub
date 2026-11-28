@@ -1,0 +1,4 @@
+# Synthetic test list
+DOMAIN-SUFFIX,microsoft.example.com
+DOMAIN,www.microsoft.example.net
+DOMAIN-KEYWORD,microsoftkw

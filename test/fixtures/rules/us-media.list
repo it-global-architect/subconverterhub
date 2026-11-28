@@ -1,0 +1,4 @@
+# Synthetic test list
+DOMAIN-SUFFIX,usmedia.example.com
+DOMAIN,www.usmedia.example.net
+DOMAIN-KEYWORD,usmediakw

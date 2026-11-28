@@ -1,0 +1,118 @@
+# Flag emoji for node names. Part of SubconverterHub (MIT license), written for this project.
+#
+# One rule per line: "regex,emoji" (split at the last comma). The first rule whose regex
+# matches a node name puts its emoji in front of the name; existing leading emoji are removed
+# first. (?i:...) makes a part case-insensitive. \b marks word edges, so "US" does not match "USB".
+# Order matters: more specific places come first (Hong Kong before China, UAE before USA...).
+
+# --- provider notices (traffic, expiry): not real servers ---
+(?i:剩余流量|套餐到期|过期时间|到期时间|\bexpire|\btraffic\b|\bbandwidth\b),🏳️
+
+# --- Greater China ---
+(?i:香港|\bHK[G]?\b|\bHK\d+|Hong ?Kong|\bHKBN\b|\bHKT\b|九龙|新界|沙田|荃湾),🇭🇰
+(?i:澳门|澳門|Macao|Macau),🇲🇴
+(?i:台湾|台灣|\bTW[N]?\b|\bTW\d+|Taiwan|台北|台中|高雄|新北|彰化|\bHinet\b),🇹🇼
+(?i:中国|大陆|内地|回国|\bCN\b|China|上海|北京|广州|深圳|杭州|成都|武汉|南京|江苏|浙江|广东|苏州|厦门|天津),🇨🇳
+
+# --- East and Southeast Asia ---
+(?i:日本|\bJP[N]?\b|\bJP\d+|Japan|东京|東京|大阪|埼玉|名古屋|福冈|Tokyo|Osaka|Saitama|Nagoya|Fukuoka),🇯🇵
+(?i:朝鲜|North Korea),🇰🇵
+(?i:韩国|韓國|南韩|\bKR\b|\bKOR\b|\bKR\d+|Korea|首尔|春川|Seoul|Chuncheon|Busan|釜山),🇰🇷
+(?i:新加坡|狮城|\bSG[P]?\b|\bSG\d+|Singapore),🇸🇬
+(?i:马来西亚|馬來西亞|\bMYS\b|Malaysia|吉隆坡|Kuala Lumpur),🇲🇾
+(?i:印度尼西亚|印尼|\bIDN\b|Indonesia|雅加达|Jakarta),🇮🇩
+(?i:泰国|泰國|\bTHA\b|Thailand|曼谷|Bangkok),🇹🇭
+(?i:越南|\bVNM?\b|Vietnam|Viet Nam|河内|胡志明|Hanoi|Ho Chi Minh),🇻🇳
+(?i:菲律宾|菲律賓|\bPHL\b|Philippines|马尼拉|Manila),🇵🇭
+(?i:柬埔寨|\bKHM\b|Cambodia|金边|Phnom Penh),🇰🇭
+(?i:老挝|\bLAO\b|Laos),🇱🇦
+(?i:缅甸|\bMMR\b|Myanmar|Burma),🇲🇲
+(?i:蒙古|\bMNG\b|Mongolia|乌兰巴托|Ulaanbaatar),🇲🇳
+
+# --- South and Central Asia ---
+(?i:印度|\bIND\b|India|孟买|新德里|班加罗尔|Mumbai|New Delhi|Bangalore|Chennai),🇮🇳
+(?i:尼泊尔|\bNPL\b|Nepal),🇳🇵
+(?i:孟加拉|\bBGD\b|Bangladesh|达卡|Dhaka),🇧🇩
+(?i:巴基斯坦|\bPAK\b|Pakistan|卡拉奇|Karachi),🇵🇰
+(?i:斯里兰卡|\bLKA\b|Sri Lanka),🇱🇰
+(?i:哈萨克斯坦|\bKAZ\b|Kazakhstan|阿拉木图|Almaty),🇰🇿
+(?i:乌兹别克斯坦|\bUZB\b|Uzbekistan|塔什干|Tashkent),🇺🇿
+(?i:吉尔吉斯斯坦|\bKGZ\b|Kyrgyzstan),🇰🇬
+
+# --- Middle East ---
+(?i:阿联酋|迪拜|阿布扎比|\bUAE\b|\bARE\b|United Arab Emirates|Dubai|Abu Dhabi),🇦🇪
+(?i:沙特|\bSAU\b|Saudi|利雅得|Riyadh|吉达|Jeddah),🇸🇦
+(?i:以色列|\bISR\b|Israel|特拉维夫|Tel Aviv),🇮🇱
+(?i:土耳其|\bTUR\b|Turkey|Türkiye|伊斯坦布尔|Istanbul|安卡拉|Ankara),🇹🇷
+(?i:卡塔尔|\bQAT\b|Qatar|多哈|Doha),🇶🇦
+(?i:巴林|\bBHR\b|Bahrain),🇧🇭
+(?i:阿曼|\bOMN\b|\bOman\b|马斯喀特|Muscat),🇴🇲
+(?i:科威特|\bKWT\b|Kuwait),🇰🇼
+(?i:伊拉克|\bIRQ\b|\bIraq\b|巴格达|Baghdad),🇮🇶
+(?i:伊朗|\bIRN\b|\bIran\b|德黑兰|Tehran),🇮🇷
+(?i:约旦|\bJOR\b|Jordan),🇯🇴
+
+# --- Americas ---
+(?i:加拿大|\bCA\b|Canada|多伦多|温哥华|蒙特利尔|Toronto|Vancouver|Montreal),🇨🇦
+(?i:墨西哥|\bMEX\b|Mexico|México),🇲🇽
+(?i:美国|美國|\bUSA?\b|\bUS\d+|United States|America|洛杉矶|圣何塞|硅谷|西雅图|纽约|芝加哥|达拉斯|亚特兰大|迈阿密|凤凰城|拉斯维加斯|波特兰|费利蒙|丹佛|阿什本|旧金山|Los Angeles|San Jose|Silicon Valley|Seattle|New York|Chicago|Dallas|Atlanta|Miami|Phoenix|Las Vegas|Portland|Fremont|Denver|Ashburn|San Francisco),🇺🇸
+(?i:巴西|\bBRA\b|Brazil|Brasil|圣保罗|Sao Paulo),🇧🇷
+(?i:阿根廷|\bARG\b|Argentina|布宜诺斯艾利斯|Buenos Aires),🇦🇷
+(?i:智利|\bCHL\b|Chile|圣地亚哥|Santiago),🇨🇱
+(?i:秘鲁|\bPeru\b|利马|Lima),🇵🇪
+(?i:哥伦比亚|Colombia|波哥大|Bogota),🇨🇴
+(?i:厄瓜多尔|\bECU\b|Ecuador),🇪🇨
+(?i:委内瑞拉|\bVEN\b|Venezuela),🇻🇪
+(?i:巴拿马|Panama),🇵🇦
+
+# --- Europe ---
+(?i:英国|英國|\bUK\b|\bGBR\b|United Kingdom|Britain|England|伦敦|曼彻斯特|London|Manchester),🇬🇧
+(?i:德国|德國|\bDEU\b|Germany|法兰克福|柏林|慕尼黑|杜塞尔多夫|Frankfurt|Berlin|Munich|Dusseldorf),🇩🇪
+(?i:法国|法國|\bFRA?\b|France|巴黎|马赛|Paris|Marseille),🇫🇷
+(?i:荷兰|荷蘭|\bNLD?\b|Netherlands|Holland|阿姆斯特丹|Amsterdam),🇳🇱
+(?i:西班牙|\bESP\b|Spain|马德里|Madrid|巴塞罗那|Barcelona),🇪🇸
+(?i:意大利|義大利|\bITA\b|Italy|米兰|罗马|Milan|Rome),🇮🇹
+(?i:葡萄牙|\bPRT\b|Portugal|里斯本|Lisbon),🇵🇹
+(?i:瑞士|\bCHE\b|Switzerland|苏黎世|Zurich|日内瓦|Geneva),🇨🇭
+(?i:瑞典|\bSWE\b|Sweden|斯德哥尔摩|Stockholm),🇸🇪
+(?i:挪威|Norway|奥斯陆|Oslo),🇳🇴
+(?i:芬兰|Finland|赫尔辛基|Helsinki),🇫🇮
+(?i:丹麦|\bDNK\b|Denmark|哥本哈根|Copenhagen),🇩🇰
+(?i:冰岛|\bISL\b|Iceland|雷克雅未克|Reykjavik),🇮🇸
+(?i:爱尔兰|\bIRL\b|Ireland|都柏林|Dublin),🇮🇪
+(?i:比利时|Belgium|布鲁塞尔|Brussels),🇧🇪
+(?i:卢森堡|\bLUX\b|Luxembourg),🇱🇺
+(?i:奥地利|\bAUT\b|Austria|维也纳|Vienna),🇦🇹
+(?i:波兰|\bPOL\b|Poland|华沙|Warsaw),🇵🇱
+(?i:捷克|\bCZE\b|Czech|布拉格|Prague),🇨🇿
+(?i:斯洛伐克|\bSVK\b|Slovakia),🇸🇰
+(?i:匈牙利|\bHUN\b|Hungary|布达佩斯|Budapest),🇭🇺
+(?i:罗马尼亚|\bROU\b|Romania|布加勒斯特|Bucharest),🇷🇴
+(?i:保加利亚|\bBGR\b|Bulgaria|索非亚|Sofia),🇧🇬
+(?i:塞尔维亚|\bSRB\b|Serbia|贝尔格莱德|Belgrade),🇷🇸
+(?i:克罗地亚|\bHRV\b|Croatia),🇭🇷
+(?i:斯洛文尼亚|\bSVN\b|Slovenia),🇸🇮
+(?i:希腊|\bGRC\b|Greece|雅典|Athens),🇬🇷
+(?i:塞浦路斯|\bCYP\b|Cyprus),🇨🇾
+(?i:马耳他|\bMLT\b|Malta),🇲🇹
+(?i:爱沙尼亚|Estonia|塔林|Tallinn),🇪🇪
+(?i:拉脱维亚|\bLVA\b|Latvia|里加|Riga),🇱🇻
+(?i:立陶宛|\bLTU\b|Lithuania|维尔纽斯|Vilnius),🇱🇹
+(?i:摩尔多瓦|\bMDA\b|Moldova),🇲🇩
+(?i:乌克兰|\bUKR\b|Ukraine|基辅|Kyiv|Kiev),🇺🇦
+(?i:白俄罗斯|\bBLR\b|Belarus),🇧🇾
+(?i:俄罗斯|俄羅斯|\bRUS?\b|Russia|莫斯科|圣彼得堡|新西伯利亚|伯力|海参崴|Moscow|Petersburg|Novosibirsk|Khabarovsk|Vladivostok),🇷🇺
+(?i:格鲁吉亚|第比利斯|Tbilisi),🇬🇪
+(?i:亚美尼亚|Armenia),🇦🇲
+(?i:阿塞拜疆|\bAZE\b|Azerbaijan),🇦🇿
+
+# --- Africa ---
+(?i:南非|\bZAF?\b|South Africa|约翰内斯堡|Johannesburg|开普敦|Cape Town),🇿🇦
+(?i:埃及|\bEGY\b|Egypt|开罗|Cairo),🇪🇬
+(?i:尼日利亚|\bNGA\b|Nigeria|拉各斯|Lagos),🇳🇬
+(?i:肯尼亚|\bKEN\b|Kenya|内罗毕|Nairobi),🇰🇪
+(?i:摩洛哥|Morocco),🇲🇦
+
+# --- Oceania ---
+(?i:澳大利亚|澳洲|\bAUS?\b|Australia|悉尼|墨尔本|布里斯班|珀斯|Sydney|Melbourne|Brisbane|Perth),🇦🇺
+(?i:新西兰|紐西蘭|\bNZL?\b|New Zealand|奥克兰|Auckland),🇳🇿

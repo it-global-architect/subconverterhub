@@ -1,0 +1,4 @@
+# Synthetic test list
+DOMAIN-SUFFIX,sony.example.com
+DOMAIN,www.sony.example.net
+DOMAIN-KEYWORD,sonykw

@@ -1,0 +1,4 @@
+# Synthetic test list
+DOMAIN-SUFFIX,banad.example.com
+DOMAIN,www.banad.example.net
+DOMAIN-KEYWORD,banadkw

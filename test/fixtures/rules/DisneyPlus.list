@@ -1,0 +1,4 @@
+# Synthetic test list
+DOMAIN-SUFFIX,disneyplus.example.com
+DOMAIN,www.disneyplus.example.net
+DOMAIN-KEYWORD,disneypluskw

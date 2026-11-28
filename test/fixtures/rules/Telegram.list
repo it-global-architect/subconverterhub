@@ -1,0 +1,4 @@
+# Synthetic test list
+DOMAIN-SUFFIX,telegram.example.com
+DOMAIN,www.telegram.example.net
+DOMAIN-KEYWORD,telegramkw

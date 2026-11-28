@@ -1,0 +1,4 @@
+# Synthetic test list
+DOMAIN-SUFFIX,steam.example.com
+DOMAIN,www.steam.example.net
+DOMAIN-KEYWORD,steamkw

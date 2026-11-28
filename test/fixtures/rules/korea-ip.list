@@ -1,0 +1,3 @@
+# Synthetic test list: IP rules near the end of the order
+IP-CIDR,203.0.113.0/24
+GEOIP,KR

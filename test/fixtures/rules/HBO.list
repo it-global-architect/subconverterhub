@@ -1,0 +1,4 @@
+# Synthetic test list
+DOMAIN-SUFFIX,hbo.example.com
+DOMAIN,www.hbo.example.net
+DOMAIN-KEYWORD,hbokw

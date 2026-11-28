@@ -1,0 +1,4 @@
+# Synthetic test list
+DOMAIN-SUFFIX,appletv.example.com
+DOMAIN,www.appletv.example.net
+DOMAIN-KEYWORD,appletvkw
