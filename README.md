@@ -181,8 +181,7 @@ page (for example `v2rayNG/1.8.5`).
 OpenClash treats them as new groups. Pick your choices again once.
 
 **How do I change a flag?** Open **Node names → Flag emoji**. Each line is `regex,emoji`: find the
-line whose regex matches the place (for example `Hong ?Kong` for Hong Kong) and change the emoji at
-its end. Add a new line to give a flag to a place that has none; the first matching line wins.
+line whose regex matches the place and change the emoji at its end. Add a new line to give a flag to a place that has none; the first matching line wins.
 
 **Some rules of built-in lists are missing (IP-ASN).** IP-ASN rules need the GeoASN database on
 the router, so they are left out by default. If your OpenClash has GeoASN, turn on **Settings →
