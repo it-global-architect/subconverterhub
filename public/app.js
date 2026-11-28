@@ -125,10 +125,39 @@ async function showHistory(kind, file, after) {
   dialog(t("History of {file}", { file }), body, { hideOk: true, wide: true });
 }
 
-function showValidation(box, v) {
+/** Line number of a validator message ("Line 12: ..."), or null. */
+function lineOf(m) { const x = /^Line (\d+):/.exec(String(m)); return x ? Number(x[1]) : null; }
+/** A validator message; with goto, one that names a line is a button that shows that line. */
+function messageEl(cls, m, goto) {
+  const n = goto ? lineOf(m) : null;
+  if (!n) return el("div", { class: cls, text: tm(m) });
+  const go = () => goto(n);
+  return el("div", { class: cls + " jump", role: "button", tabindex: "0", title: t("Show line {line}", { line: n }),
+    onclick: go, onkeydown: e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } } }, tm(m));
+}
+/** Selects line n of a textarea and scrolls it into view. */
+function selectLine(ta, n) {
+  const lines = ta.value.split("\n");
+  let start = 0;
+  for (let i = 0; i < n - 1 && i < lines.length; i++) start += lines[i].length + 1;
+  ta.focus({ preventScroll: true });
+  ta.setSelectionRange(start, start + (lines[n - 1] || "").length);
+  const cs = getComputedStyle(ta);
+  const lh = parseFloat(cs.lineHeight) || 20;
+  ta.scrollTop = Math.max(0, (n - 1) * lh - ta.clientHeight / 2);
+  // then bring that line to the middle of the window
+  const lineY = ta.getBoundingClientRect().top + (parseFloat(cs.paddingTop) || 0) + (n - 1) * lh - ta.scrollTop;
+  let sp = ta.parentElement;
+  while (sp && !(/(auto|scroll)/.test(getComputedStyle(sp).overflowY) && sp.scrollHeight > sp.clientHeight)) sp = sp.parentElement;
+  sp = sp || document.scrollingElement;
+  const top = sp === document.scrollingElement ? 0 : sp.getBoundingClientRect().top;
+  const view = sp === document.scrollingElement ? innerHeight : sp.clientHeight;
+  sp.scrollTop += lineY - (top + view / 2);
+}
+function showValidation(box, v, goto) {
   const items = [
-    ...v.errors.map(m => el("div", { class: "err", text: tm(m) })),
-    ...v.warnings.map(m => el("div", { class: "warn", text: tm(m) }))
+    ...v.errors.map(m => messageEl("err", m, goto)),
+    ...v.warnings.map(m => messageEl("warn", m, goto))
   ];
   if (!items.length) items.push(el("div", { class: "ok", text: t("No problems found") }));
   box.replaceChildren(...items);
@@ -356,20 +385,36 @@ function icon(name) {
 }
 
 /* ---------- overflow menu ---------- */
-let openMenuEl = null;
-function closeMenu() { if (openMenuEl) { openMenuEl.remove(); openMenuEl = null; } }
-document.addEventListener("click", e => { if (openMenuEl && !openMenuEl.parentNode.contains(e.target)) closeMenu(); });
+let openMenuEl = null, openMenuBtn = null;
+function closeMenu() { if (openMenuEl) { openMenuEl.remove(); openMenuEl = null; openMenuBtn = null; } }
+document.addEventListener("click", e => { if (openMenuEl && !openMenuEl.contains(e.target) && !openMenuBtn.contains(e.target)) closeMenu(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
+addEventListener("resize", closeMenu);
+document.addEventListener("scroll", e => { if (openMenuEl && !openMenuEl.contains(e.target)) closeMenu(); }, true);
+/** Puts the menu next to its button, inside the window: below if it fits, else above; right-aligned. */
+function placeMenu(menu, btn) {
+  const r = btn.getBoundingClientRect(), m = menu.getBoundingClientRect(), gap = 6, pad = 8;
+  const below = innerHeight - r.bottom - gap - pad, above = r.top - gap - pad;
+  const down = m.height <= below || below >= above;
+  const max = Math.max(120, down ? below : above);
+  menu.style.maxHeight = max + "px";
+  const h = Math.min(m.height, max);
+  menu.style.top = (down ? r.bottom + gap : r.top - gap - h) + "px";
+  menu.style.left = Math.max(pad, Math.min(r.right - m.width, innerWidth - m.width - pad)) + "px";
+}
 function menuButton(items, label = t("More actions")) {
   const wrap = el("div", { class: "menu-wrap" });
   const btn = el("button", { class: "btn ghost icon", type: "button", title: label, "aria-label": label, "aria-haspopup": "menu", onclick: e => {
     e.stopPropagation();
-    const wasOpen = openMenuEl && openMenuEl.parentNode === wrap;
+    const wasOpen = openMenuBtn === btn;
     closeMenu();
     if (wasOpen) return;
     openMenuEl = el("div", { class: "menu", role: "menu" }, items.map(it => it === "-" ? el("hr") :
       el("button", { type: "button", role: "menuitem", class: it.danger ? "danger" : "", disabled: !!it.disabled, onclick: () => { closeMenu(); it.run(); } }, icon(it.icon), it.label)));
-    wrap.append(openMenuEl);
+    openMenuBtn = btn;
+    document.body.append(openMenuEl);
+    placeMenu(openMenuEl, btn);
+    const first = openMenuEl.querySelector("button:not(:disabled)"); if (first) first.focus({ preventScroll: true });
   } }, icon("more"));
   wrap.append(btn);
   return wrap;
@@ -924,8 +969,10 @@ function renderBuiltinEditor(f, r) {
         el("summary", {}, t("Last change {fmtAge}: +{added} added, −{removed} removed", { fmtAge: fmtAge(Date.now() - ch.at), added: ch.added, removed: ch.removed })),
         el("ul", {}, ch.addedSample.map(x => el("li", {}, el("span", { class: "badge ok", text: "+" }), el("span", { class: "mono", text: x }))),
           ch.removedSample.map(x => el("li", {}, el("span", { class: "badge err", text: "−" }), el("span", { class: "mono", text: x }))))) : null),
-    el("textarea", { class: "code tall bare", readonly: true, spellcheck: "false", "aria-label": t("List content (read-only)") }, r.content),
-    el("div", { class: "messages pad" }, r.validation.errors.map(x => el("div", { class: "err", text: tm(x) })), r.validation.warnings.slice(0, 20).map(x => el("div", { class: "warn", text: tm(x) }))));
+    el("textarea", { id: "list-ro", class: "code tall bare", readonly: true, spellcheck: "false", "aria-label": t("List content (read-only)") }, r.content),
+    el("div", { class: "messages pad" }, r.validation.errors.map(x => messageEl("err", x, n => selectLine($("#list-ro"), n))),
+      r.validation.warnings.slice(0, 50).map(x => messageEl("warn", x, n => selectLine($("#list-ro"), n))),
+      r.validation.warnings.length > 50 ? el("p", { class: "muted", text: t("{n} more warnings not shown", { n: r.validation.warnings.length - 50 }) }) : null));
 }
 
 /* ---------- custom list: assisted table or raw text ---------- */
@@ -961,8 +1008,50 @@ function renderCustomEditor(f, validation) {
       ], t("More actions for {name}", { name: f.name })), closeListBtn()),
     body,
     el("div", { id: "list-valid", class: "messages pad" }));
+  lastListValidation = null;
   drawCustomBody();
-  if (validation) showValidation($("#list-valid"), validation);
+  if (validation) showListValidation(validation);
+}
+
+let lastListValidation = null;
+/** Validator messages under the custom list editor, and a mark on each table row they name. */
+function showListValidation(v) {
+  lastListValidation = v;
+  showValidation($("#list-valid"), v, gotoListLine);
+  markListRows();
+}
+function markListRows() {
+  for (const tr of document.querySelectorAll("#list-body-editor tr.flagged")) {
+    tr.classList.remove("flagged", "flagged-err");
+    if (tr._recheck) tr._recheck();
+  }
+  const v = lastListValidation;
+  if (!v || listMode !== "assisted") return;
+  const msgs = [...v.errors.map(m => [m, true]), ...v.warnings.map(m => [m, false])];
+  for (const [m, err] of msgs) {
+    const n = lineOf(m);
+    const tr = n && document.querySelector(`#list-body-editor tr[data-line="${n}"]`);
+    if (!tr || (tr.classList.contains("flagged-err") && !err)) continue;
+    tr.classList.add("flagged");
+    if (err) tr.classList.add("flagged-err");
+    const cell = tr.querySelector(".row-msg");
+    if (cell) cell.replaceChildren(el("span", { class: "rowwarn" + (err ? " err" : ""), title: tm(m), text: err ? t("Error") : t("Warning") }));
+  }
+}
+
+/** Shows line n of the open custom list: the table row in Assisted mode, else the line in Raw text. */
+function gotoListLine(n) {
+  if (listMode === "assisted") {
+    const tr = document.querySelector(`#list-body-editor tr[data-line="${n}"]`);
+    if (tr) {
+      tr.scrollIntoView({ block: "center", behavior: "smooth" });
+      tr.classList.remove("flash"); void tr.offsetWidth; tr.classList.add("flash");
+      const inp = tr.querySelector("input[type=text]"); if (inp) inp.focus({ preventScroll: true });
+      return;
+    }
+    switchMode("raw");
+  }
+  const ta = $("#list-raw"); if (ta) selectLine(ta, n);
 }
 
 function switchMode(m) {
@@ -992,7 +1081,7 @@ function drawCustomBody() {
   for (let i = 0; i < limit; i++) {
     const r = rows[i];
     if (r.kind === "text") {
-      tbody.append(el("tr", { class: "note-row" }, el("td", { colspan: 4 },
+      tbody.append(el("tr", { class: "note-row", "data-line": i + 1 }, el("td", { colspan: 4 },
         el("input", { type: "text", class: "mono note-input", value: r.text, placeholder: t("(empty line)"), "aria-label": t("Comment"), oninput: e => { r.text = e.target.value; commit(); } }))));
       continue;
     }
@@ -1011,12 +1100,13 @@ function drawCustomBody() {
       : el("span");
     const value = el("input", { type: "text", class: "mono", value: r.value, placeholder: (HubShared.LIST_TYPES.find(([t]) => t === r.type) || [, ""])[1], "aria-label": t("Value"),
       oninput: e => { r.value = e.target.value; commit(); showProblem(); } });
-    tbody.append(el("tr", { class: dup ? "dup" : "" },
+    tbody.append(el("tr", { class: dup ? "dup" : "", "data-line": i + 1 },
       el("td", {}, typeSel),
       el("td", {}, el("div", { class: "row", style: "flex-wrap:nowrap" }, value, nr)),
       problemCell,
       el("td", { class: "right" }, el("button", { class: "btn quiet small icon", type: "button", title: t("Remove rule"), "aria-label": t("Remove rule"), onclick: () => { rows.splice(i, 1); commit(); drawCustomBody(); } }, icon("trash")))));
     showProblem();
+    tbody.lastChild._recheck = showProblem;
   }
   const addRow = () => { rows.push({ kind: "rule", type: "DOMAIN-SUFFIX", value: "", opts: [] }); commit(); drawCustomBody(); const inputs = body.querySelectorAll("tbody tr:last-child input[type=text]"); if (inputs.length) inputs[inputs.length - 1].focus(); };
   body.replaceChildren(
@@ -1027,24 +1117,25 @@ function drawCustomBody() {
       el("button", { class: "btn ghost small", type: "button", onclick: addRow }, icon("plus"), t("Add rule"))),
     el("div", { class: "assist-wrap" }, el("table", { class: "table compact assist" },
       el("thead", {}, el("tr", {}, el("th", { text: t("Type") }), el("th", { text: t("Value") }), el("th", { text: t("Check") }), el("th", {}))), tbody)));
+  markListRows();
 }
 
 let lvTimer;
 function validateSoon() { clearTimeout(lvTimer); lvTimer = setTimeout(validateNow, 400); }
 async function validateNow() {
   const v = await api("POST", "lists/validate", { name: listOpen, content: listMode === "raw" ? $("#list-raw").value : listText }).catch(fail);
-  if (v && $("#list-valid")) showValidation($("#list-valid"), v);
+  if (v && $("#list-valid")) showListValidation(v);
 }
 
 async function saveList(force) {
   if (listMode === "raw") listText = $("#list-raw").value;
   try {
     const r = await api("PUT", `file/list/${enc(listOpen)}`, { content: listText, force });
-    toast(savedMsg(r)); showValidation($("#list-valid"), r.validation);
+    toast(savedMsg(r)); showListValidation(r.validation);
     listFiles = (await api("GET", "lists")).files; renderLists();
   } catch (e) {
     if (e.status === 422) {
-      showValidation($("#list-valid"), e.data.validation);
+      showListValidation(e.data.validation);
       if (await confirmBox(t("The list has errors; those lines are left out of the config. Save anyway?"), { okText: t("Save anyway") })) return saveList(true);
     } else fail(e);
   }
