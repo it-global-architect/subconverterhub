@@ -1,6 +1,6 @@
 {
   "name": "subconverterhub",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "description": "Self-hosted subscription hub for OpenClash / Mihomo (Clash Meta): fetches provider subscriptions, cleans up node names and builds a complete config from an editable, subconverter-compatible template.",
   "main": "src/server.js",
